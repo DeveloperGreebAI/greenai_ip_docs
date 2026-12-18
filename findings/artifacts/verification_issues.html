@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Spec Verification — Verification Issues</title>
+<meta name="claude:search" content="A review report listing statements in a patent specification that are wrong, partial, outdated, ambiguous or unverifiable when checked against the code. Each finding shows the page and paragraph, what the document says, what the code actually does, why it matters, a suggested change for the authors and a severity. Findings are grouped by theme with a batch progress strip, severity counts, search and a severity filter. Also known as a spec-versus-code audit or document review log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e3e6ea,#262d35);--card:light-dark(#f6f7f9,#171d23);--yel:#ffd84a;--hi:light-dark(#b42318,#ff8a80);--md:light-dark(#9a5b00,#ffc266);--lo:light-dark(#5b6672,#9aa5b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;margin:0}
+p{max-width:70ch;margin:0 0 10px}
+.muted{color:var(--slate);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.key{background:var(--yel);color:#101418;padding:20px 22px;border-radius:6px}
+.key b{display:block;font-size:52px;line-height:1;font-weight:800}
+.sev{display:grid;gap:8px;margin-top:16px}
+.sev div{display:grid;grid-template-columns:70px minmax(0,1fr) 32px;gap:10px;align-items:center;font-size:14px}
+.sev i{display:block;height:10px;border-radius:5px;background:var(--line)}
+.sev i span{display:block;height:100%;border-radius:5px}
+.steps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:28px}
+.steps div{border-top:6px solid var(--line);padding-top:6px;font-size:13px;color:var(--slate)}
+.steps div.done{border-color:var(--ink);color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-block:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 220px}
+.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;font-size:14px;padding-block:4px}
+.scroll a{flex:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+section{padding-block:28px;border-bottom:1px solid var(--line)}
+section header{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+.empty{color:var(--slate);font-size:15px;margin:0}
+article{background:var(--card);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+article .h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:8px}
+article .id{font-weight:800}
+.b{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor}
+.b.High{color:var(--hi)}.b.Medium{color:var(--md)}.b.Low{color:var(--lo)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--slate);font-size:14px}
+dd{margin:0;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:14px}
+footer p{font-size:14px;color:var(--slate)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:10px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.tools{position:static}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Verification issues</h1>
+      <p>Statements in the IP specification that do not match the code: wrong, only partly built, outdated, ambiguous, out of scope or impossible to check. Each entry gives the page and paragraph, so the authors can find it, and a suggested change for them.</p>
+      <p class="muted">Source: GreenAI Nexus Concept A Complete Specification (52 pages) and Drawings, Figures 1–15. Checked against greenai_nexus, greenai_legal, PII_Guardrail and E-moot. <span id="upd"></span></p>
+    </div>
+    <div>
+      <div class="key"><b id="total">0</b><span id="totlbl">findings so far</span></div>
+      <div class="sev" id="sev"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="steps" id="steps" aria-label="Batch progress"></div>
+    <p class="muted" id="prog" style="margin-top:8px"></p>
+  </div>
+</div>
+<div class="band tools" style="padding-block:10px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;width:100%">
+    <input id="q" type="search" placeholder="Search findings, pages or files" aria-label="Search findings">
+    <select id="sevf" aria-label="Filter by severity"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select>
+    <nav class="scroll" id="nav" aria-label="Themes" style="width:100%"></nav>
+  </div>
+</div>
+<main class="band" style="padding-top:0"><div class="wrap" id="list"></div></main>
+<footer class="band"><div class="wrap">
+  <p>How to find a location: open the specification in Word and press Ctrl+F for the paragraph number, for example [0077]. This still works if your printed page numbers differ. "Line" counts paragraphs and table rows within that page.</p>
+  <p>Severity: High means a core feature or independent claim (1–6) is affected. Medium means a dependent claim, figure, number or supporting detail. Low means wording, naming or a placeholder.</p>
+</div></footer>
+
+<script type="application/json" id="data">
+{"meta":{"kind":"vi","batchesDone":0,"updated":""},"entries":[]}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const M=D.meta,E=D.entries;
+const VI=M.kind==='vi';
+const THEMES=['Retrieval & entitlement','Classification & PII','Routing & egress','Admission control & budgets','Audit & cryptography','Identity, portal & integration','Hardware / deployment','Document defects'];
+const PAGES=['1–5','6–10','11–15','16–20','21–25','26–30','31–35','36–40','41–45','46–50','51–52'];
+const SEV=['High','Medium','Low'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const loc=e=>['Page '+e.page,e.para,e.line?'Line '+e.line:''].filter(x=>x&&x!=='Page undefined').join(' · ');
+const $=id=>document.getElementById(id);
+
+$('total').textContent=E.length;
+$('totlbl').textContent=E.length===1?'finding so far':'findings so far';
+if(M.updated)$('upd').textContent='Last updated '+M.updated+'.';
+const max=Math.max(1,...SEV.map(s=>E.filter(e=>e.severity===s).length));
+$('sev').innerHTML=SEV.map(s=>{const n=E.filter(e=>e.severity===s).length;return `<div><span>${s}</span><i><span style="width:${n/max*100}%;background:var(--${s==='High'?'hi':s==='Medium'?'md':'lo'})"></span></i><b>${n}</b></div>`}).join('');
+$('steps').innerHTML=PAGES.map((p,i)=>`<div class="${i<M.batchesDone?'done':''}" title="Batch ${i+1}: pages ${p}">B${i+1}<br>p. ${p}</div>`).join('');
+$('prog').textContent=`${M.batchesDone} of 11 batches checked`+(M.batchesDone<11?' — verification in progress.':' — verification complete.');
+$('nav').innerHTML=THEMES.map(t=>`<a href="#${slug(t)}">${esc(t)}</a>`).join('');
+
+const row=(k,v)=>v&&(!Array.isArray(v)||v.length)?`<dt>${k}</dt><dd>${esc(Array.isArray(v)?v.join('; '):v)}</dd>`:'';
+const card=e=>`<article data-sev="${esc(e.severity)}" data-text="${esc(JSON.stringify(e).toLowerCase())}">
+<div class="h"><span class="id">${esc(e.id)}</span><span class="b ${esc(e.severity)}">${esc(e.severity)}</span><span>${esc(loc(e))}</span><span class="muted">${esc(e.section)}</span></div>
+<dl>${VI?row('Category',e.category):''}${row('Doc says',e.docSays)}${row('Code reality',e.codeReality)}${row('Why it matters',e.why)}${row('Suggested change',e.suggestion)}${row('Related',e.related)}${row('Also described at',e.alsoAt)}${row('Note',e.mergedInto?'Merged into '+e.mergedInto:'')}</dl></article>`;
+$('list').innerHTML=THEMES.map(t=>{const es=E.filter(e=>e.theme===t);return `<section id="${slug(t)}"><header><h2>${esc(t)}</h2><span class="muted" data-count>${es.length}</span></header>${es.length?es.map(card).join(''):'<p class="empty">No findings yet.</p>'}</section>`}).join('');
+
+const apply=()=>{const q=$('q').value.trim().toLowerCase(),s=$('sevf').value;
+  document.querySelectorAll('#list section').forEach(sec=>{let n=0;sec.querySelectorAll('article').forEach(a=>{const ok=(!s||a.dataset.sev===s)&&(!q||a.dataset.text.includes(q));a.hidden=!ok;if(ok)n++});sec.querySelector('[data-count]').textContent=n});};
+$('q').addEventListener('input',apply);$('sevf').addEventListener('change',apply);apply();
+
+addEventListener('claude:export',ev=>ev.detail.setRows('#list',E.map(e=>({ID:e.id,Severity:e.severity,Theme:e.theme,Location:loc(e),Section:e.section,...(VI?{Category:e.category}:{}),'Doc says':e.docSays,'Code reality':e.codeReality,'Why it matters':e.why,'Suggested change':e.suggestion,Related:(e.related||[]).join('; '),'Also described at':(e.alsoAt||[]).join('; ')}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
