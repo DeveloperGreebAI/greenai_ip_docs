@@ -36,6 +36,11 @@ Owner of findings: the reviewer (the user). Readers: the user's manager, then th
 **Never open:** `.venv*`, `node_modules/`, `backups/`, `tests.zip`, `secrets/`, `.env`, `.env.test-accounts`.
 - Use `.env.example` instead. Never quote secrets.
 
+**Deployment facts (stated by the team, 18 Dec 2026; not visible in the code):**
+- Hosted on rented servers, not on the institution's premises: Hostinger runs `greenai_nexus`, `PII_Guardrail` and `E-moot`; E2E cloud runs `greenai_legal` (the RAG service, with its GPU reranker).
+- The `db_host` network in `greenai_nexus/infra/docker/compose.yml` was for local testing only and has been removed.
+- Cite these as "stated by the team", never as code evidence.
+
 ## 2. Repo map (topic → where to look first)
 
 In this table, "nexus `X`" means `greenai_nexus/apps/api/X`, except `infra/`, `tests/` and `.env.example`, which sit at the `greenai_nexus/` root. Migrations are in `greenai_nexus/apps/api/migrations/`. "legal" = `greenai_legal/`, "E-moot" = `E-moot/backend/app/`.
@@ -158,6 +163,7 @@ In this table, "nexus `X`" means `greenai_nexus/apps/api/X`, except `infra/`, `t
 
 **Google Doc update after every batch.** In a new session, load the `google-workspace` skill first. Each step depends on the one before.
 1. Write the batch's new entries and XR lines (same format as above) to a scratch `new.json`.
+   - **The Google Doc is for the manager: no code paths.** In `new.json`, write `codeReality` (and any other field) in plain words, with no `file:line`, file names, function names, search terms or repo folder paths. Say what the product does, not where. Keep the paths in the findings files and artifacts only.
 2. Call `read_doc` on the doc id. Save the result to a scratch `doc.json`; if the tool already saved it to a file, use that path.
 3. Run in Bash (not PowerShell, whose `>` changes the encoding): `py -I greenai_ip_docs/.claude/tools/gdoc_add_entries.py doc.json new.json --batches-done N --date "19 December 2026" > update.json`.
 4. Send `update.json` with `update_doc`: its `requests` and `writeControl`.
