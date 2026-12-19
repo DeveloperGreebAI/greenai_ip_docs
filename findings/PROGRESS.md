@@ -137,12 +137,26 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Artifacts: a summary band was added at the top of both (summary, coverage line, findings per theme); the counter now reads "findings in total". No entry is marked "Merged into".
 - Google Doc: only the XR lines and "Progress: 11 of 11" were added. The summary is not a defect, so it was given to the user to decide whether to paste it.
 
+**Team decisions on the High entries (19 Dec 2026, at the user's request):**
+- Product positions stated by the user: no per-passage or role-based retrieval access (a workspace, legal or custom, is searched as a whole for its users); no automatic classifier, private material is protected by sovereign mode, chosen by the user or set by the admin for a whole workspace (option 1 only); sovereign mode will use an open-weight model on our own E2E GPU server through an inference engine such as vLLM; on-premises install of the whole product is planned; the manager wants the hardware kept in the IP doc and built during examination; budgets are GreenAI coins only (no role or department budgets, no waiting queue); free use has weekly and per-session limits.
+- Decisions: NF-006, NF-008 Build; NF-001, NF-007, NF-014 Build, on-premises version; NF-003, NF-005, NF-009 Not planned; VI-006, VI-007, VI-008, VI-009, VI-010 Change the document. Written as the last line of each entry in both findings files, as status and decision fields in both artifacts (status pill, Team decision row, decision filter), and as a "Team decision" bullet in the Google Doc, with a legend paragraph under the Progress line in both tabs (no comments on the doc; nothing deleted). Format added to master plan section 5.
+- Warning given to the user for the manager: dropping NF-003 and NF-005 removes core contributions 1 and 2 (title, Claims 1, 2, 4, 5, Table 1 novelty argument).
+- Next: Medium entries, then Low, with the same format. Then a code sweep for features the product has but the document does not mention (new VI category "Missing from document", to be added to master plan section 5 first): free use with weekly and per-session limits, custom workspaces, Auto model router, personal-data masking, E-moot single sign-on, each to be checked in code before filing.
+
+**New labels and Medium, part 1 (19 Dec 2026, at the user's request):**
+- Labels renamed so the manager can tell them apart: NF "Build" → **Under development**; "Build, on-premises version" → **Under development – on-premises version**; "Not planned" → **Not in our product** (NF-009: "Not in our product as described"). VI: **Change the document**, plus **Keep in the document – under development** for a statement that stays because the feature will be built. The 8 High NF lines were switched to the new labels in the findings files, artifacts and Google Doc (find-and-replace; legends reworded).
+- Medium part 1 (24 entries that follow from the High decisions, and the user's answers): NF-017 Under development (dense retrieval planned); NF-026 Under development – on-premises version; NF-004, NF-018, NF-019, NF-021, NF-022, NF-023, NF-024, NF-027 Not in our product; VI-020 Keep in the document – under development; VI-004, VI-012, VI-013, VI-018, VI-021, VI-023, VI-024, VI-025, VI-026, VI-027, VI-028, VI-029, VI-033 Change the document.
+- VI-004 corrected after the user's note: the organisation tree also has Sub-admin nodes (node types admin, sub_admin, custom, user: `migrations/007_organization_role_hierarchy.sql:12`); the correction is inside its Team decision line, the original Code reality is kept.
+- Added a "Decision summary" (Heading 2, one Heading 3 per label, a bullet per entry with the ID in bold) under the legend in both Google Doc tabs, and a matching "Decision summary" block, a status pill and a decision filter in both artifacts.
+- Now decided: NF 18 of 27 (all 8 High, 10 Medium); VI 19 of 34 (all 5 High, 14 Medium). Verified by re-reading the doc: 18 and 19 decision bullets, each under its own entry.
+- Next: Medium part 2 (12 entries needing the user's choice): NF-010, NF-011, NF-012, NF-013, NF-015, NF-016, NF-020, NF-025, VI-011, VI-017, VI-022, VI-031. Then Low (NF 1, VI 11). Then the "Missing from document" code sweep above.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797671184-f4b0` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797671187-057d` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797684161-76c7` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797684165-ddb9` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

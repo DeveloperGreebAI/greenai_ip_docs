@@ -21,6 +21,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 43, Claim 1, Lines 5 and 9; Page 43, Claim 2, Line 12; Page 44, Claim 3, Line 3; Page 44, Claim 4, Lines 11-14; Page 45, Claim 6, Line 8 (five of the six independent claims need a gateway appliance 100, an inference appliance 200 with accelerators 210, or both; Claim 5 needs an apparatus with two network interfaces. None exists; today's product is containers on rented servers, as stated by the team) → NF-001
 - XR: Page 46, Claim 15, Line 8; Page 47, Claims 22-23, Lines 6-7; Page 48, Claims 27 and 29-35, Lines 1 and 3-9; Page 49, Claim 44, Line 8; Page 50, Claims 48-51, Lines 4-7 (these dependent claims add hardware or kernel detail to the gateway and inference appliances: network namespaces, bonded network cards, accelerators, the HSM, the model runtime and memory handling. None exists, since the product is software containers on rented servers, as stated by the team; details under NF-004, NF-007, NF-008, NF-014, NF-015) → NF-001
 - XR: Page 52, Abstract, Line 3 (gateway 100 in an institutional computing installation 10, with an on-premises inference appliance 200 holding accelerators 210 and an HSM 240. None exists: the product is software containers on rented servers, as stated by the team) → NF-001
+- Team decision (19 Dec 2026): Under development – on-premises version. The whole product (application, database and AI model) will be installable on an institution's own servers. The hardware described (gateway and inference appliances, separate network ports, HSM) belongs to this version. Authors: keep it, and describe two ways to run the product: hosted on our servers, and installed on the institution's servers.
 
 ### NF-002 | Page 3, ¶[0007], Line 4 | 2.2 Institutional requirements
 - Theme: Identity, portal & integration
@@ -61,6 +62,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 43, Claim 1, Line 6 (steps 420/510, 520 and 530); Page 43, Claim 2, Line 14; Page 44, Claim 4, Lines 15-16; Page 45, Claim 5, Line 3; Page 46, Claim 8, Line 1 (each passage checked through a directory store with access lists or attribute rules per passage); Page 42, Table 7, row "Intra-collection passage isolation", Line 7 (no test checks it: searched passage, entitle in test names in greenai_nexus/tests and greenai_legal/tests: none; see VI-033). Claims 1, 2, 4 and 5 all need this step, so none of them describes today's product → NF-003
 - XR: Page 46, Claim 9, Line 2 (non-entitled passages dropped from shortlist 133 before context buffer 137); Page 46, Claim 10, Line 3 (entitlement cache 136 keyed by principal, role-set hash, passage id and policy epoch, deny by default. Adds: no cache of any access decision exists; searched cache, ttl, lru in greenai_nexus/apps/api/workspace_access.py and retrieval.py: none); Page 46, Claim 11, Line 4 (checks run at the same time, over the shortlist only. Adds: the only parallel work is the search itself, over up to three collections at once (greenai_legal/retrieval_api/retrieval_service.py:20, :270-284); no access check runs); Page 47, Claim 24, Line 8; Page 49, Claim 40, Line 4 and Claim 43, Line 7 (context built from passages the user is individually entitled to) → NF-003
 - XR: Page 52, Abstract, Line 3 (retrieval stage 130 checks the user's entitlement for each candidate passage and discards non-entitled passages before assembly, so they never reach any language model. Search itself exists in the legal service; the per-passage check does not; see VI-006) → NF-003
+- Team decision (19 Dec 2026): Not in our product. Each workspace (the legal workspace, or a custom workspace built from an institution's own documents) is searched as a whole for the users who have access to it. The document must change: see VI-006.
 
 ### NF-004 | Page 9, ¶[0040], Line 12 | 5.2 First technical contribution
 - Theme: Retrieval & entitlement
@@ -76,6 +78,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 37, ¶[0131], Line 2 (Figure 10: buffers 133 and 137 in separate address spaces, barrier-ordered overwrite; not labelled in the drawing, VI-032); Page 39, ¶[0139], Line 5 (Example 1: exam passages zeroised in buffer 133 at step 530, never written to buffer 137) → NF-004
 - XR: Page 42, Table 7, row "Intra-collection passage isolation", Line 7 (mandatory discard and buffer zeroisation at step 530) → NF-004
 - XR: Page 46, Claim 9, Line 2 (discarding and zeroising in shortlist 133); Page 47, Claim 24, Line 8; Page 50, Claim 48, Line 4 (shortlist 133 in pinned pages never written to swap, not mapped into the process that holds interface 120, and overwritten in an order fixed by a compiler barrier. Adds: searched mlock, mlockall, madvise, MAP_LOCKED, memlock in greenai_nexus/apps, greenai_nexus/infra, greenai_legal, PII_Guardrail and E-moot/backend: none) → NF-004
+- Team decision (19 Dec 2026): Not in our product. Passages are never denied one by one (see NF-003), so there is nothing to wipe from memory. The document must change: remove the details on wiping the shortlist buffer.
 
 ### NF-005 | Page 6, ¶[0022], Line 4 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -107,6 +110,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 41, ¶[0145], Line 2 (Example 7: two passages that are harmless alone become restricted together, and only a check of the assembled context finds it. Adds: no code combines signals across passages; searched aggregat, composit, combin, mosaic, re-identif, quasi in PII_Guardrail/app and greenai_nexus/apps/api/model_router/privacy: none. Today both passages would go to the outside model unchecked, since only the user's message is checked, greenai_nexus/apps/api/model_router/privacy/__init__.py:22); Page 41, ¶[0146], Line 3 (Example 8: the text is classified even when its tags are missing); Page 43, Claim 1, Line 8 (steps 440/620); Page 43, Claim 2, Line 16; Page 44, Claim 4, Line 16; Page 45, Claim 5, Line 5 ("the context so assembled rather than of the request alone") → NF-005
 - XR: Page 46, Claim 13, Line 6 and Page 47, Claim 26, Line 10 (classifier 140 as encoder 142 beside engine 144; see NF-021); Page 49, Claim 40, Line 4 (a harmless request that pulls in one restricted passage gets a restricted class, as in Example 2); Page 49, Claim 43, Line 7; Page 49, Claim 45, Line 9 to Page 50, Line 1 (restricted when two or more harmless passages together allow re-identification, aggregation or correlation, as in Example 7; no such logic, see the Page 41 XR above); Page 50, Claim 46, Line 2 (classify the text itself, whatever the passage tags say. Adds: the PII check does read only text and no tags, but only the user's own message, never the assembled context, greenai_nexus/apps/api/model_router/privacy/__init__.py:22) → NF-005
 - XR: Page 52, Abstract, Line 3 (classifier 140 classifies the assembled context "rather than of the request alone"; see VI-007, VI-008) → NF-005
+- Team decision (19 Dec 2026): Not in our product. There is no automatic classifier: private material is protected by sovereign mode, chosen by the user or set by the administrator for a whole workspace (see NF-006). The document must change: see VI-007 and VI-008.
 
 ### NF-006 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -135,6 +139,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 41, ¶[0145]-[0147], Lines 2-4 (Examples 7, 8 and 9 keep the request on NIC 110 and appliance 200. Today all three would go to the same outside model through OpenRouter, greenai_nexus/apps/api/chat_engine.py:26, :282); Page 43, Claim 1, Lines 9-10 (steps 450/630 and 640); Page 44, Claim 2, Line 1 (router 150); Page 44, Claim 4, Line 16; Page 45, Claim 5, Line 6 → NF-006
 - XR: Page 46, Claim 16, Line 9 and Page 49, Claim 43, Line 7 (a restricted request over budget may switch only to a smaller model on the appliance, never to an external one); Page 49, Claim 40, Line 4 (interface 110 leads to the on-premises appliance, interface 120 to the external service). Today there is one venue, OpenRouter, so this choice cannot arise (greenai_nexus/apps/api/chat_engine.py:26, :282) → NF-006
 - XR: Page 52, Abstract, Line 3 (router 150, guided by the classification, sends a restricted context only through interface 110 to appliance 200; see VI-009) → NF-006
+- Team decision (19 Dec 2026): Under development. Sovereign mode, chosen by the user for a question or set by the administrator for a whole workspace: the question, the retrieved text, any files and the answer stay on an open-weight AI model we run on our own server. Nothing is sent to an outside AI provider; if our model is unavailable, the request is refused. Authors: describe routing by the chosen mode, not by an automatic classification.
 
 ### NF-007 | Page 10, ¶[0043], Line 4 | 5.2 Effects of interface segregation
 - Theme: Hardware / deployment
@@ -163,6 +168,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 41, ¶[0147], Line 4 (Example 9: no clearance token issued for NIC 120); Page 42, Table 7, row "External interface egress of restricted contexts", Line 8 (namespaces, socket binding to NIC 110, signed clearance tokens, egress guard 125; no test checks it: searched egress and clearance as whole words in greenai_nexus/tests, greenai_legal/tests and PII_Guardrail/tests: none; see VI-033); Page 43, Claim 1, Lines 5 and 10 (two interfaces; inhibiting step 650); Page 43, Claim 2, Line 13 and Page 44, Line 1; Page 44, Claim 4, Line 12; Page 45, Claim 5, Lines 2 and 6 → NF-007
 - XR: Page 46, Claim 15, Line 8 (network-namespace isolation, socket binding to interface 110, kernel egress guard 125); Page 47, Claim 23, Line 7 (mutual TLS over interface 110); Page 48, Claim 27, Line 1 (interfaces 110 and 120 in separate namespaces with IP forwarding off between them; guard 125 passes only payloads carrying a clearance token. Adds: the one network setting found goes the other way: the legal search container shares its server's own network stack (network_mode: host, greenai_legal/retrieval_api/compose.yaml:9) and listens only on the local address (:13). Searched netns, ip_forward, sysctl, SO_BINDTODEVICE, bpf, network_mode, cap_add in greenai_nexus/infra, PII_Guardrail/docker-compose.yml, PII_Guardrail/deploy and greenai_legal: no other hit); Page 48, Claim 29, Line 3 (bonded pairs 110a-110b and 120a-120b); Page 49, Claims 40-41, Lines 4-5; Page 50, Claim 49, Line 5 (socket hook 157, or a kernel clearance record keyed by socket, process and destination, carrying an expiry, a data limit and a payload digest, as ¶[0098] on Page 28 also says; none, as above) → NF-007
 - XR: Page 52, Abstract, Line 3 (first interface 110 on the internal premises network 14, second interface 120 on the external network 16; sending through 120 is inhibited for a restricted context) → NF-007
+- Team decision (19 Dec 2026): Under development – on-premises version. Separate network ports and the egress guard apply when the product runs on the institution's own hardware. Authors: keep it.
 
 ### NF-008 | Page 6, ¶[0023], Line 5 | 3 Objects of the invention
 - Theme: Hardware / deployment
@@ -189,6 +195,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 43, Claim 1, Line 9 (models 258a-258c on appliance 200 with accelerators 210); Page 44, Claim 3, Lines 3-8 (appliance 200, accelerators 210, store 220, interface 230, and controller 250 that runs restricted requests); Page 44, Claim 4, Line 13; Page 45, Claim 6, Lines 8 and 13 (accelerators 210; consumption measured and reported by controller 250) → NF-008
 - XR: Page 46, Claim 16, Line 9 (smaller co-resident models 258b and 258c); Page 47, Claim 18, Line 2 and Page 48, Claim 31, Line 5 (the appliance reports measured accelerator use); Page 47, Claim 22, Line 6 (adds: inference runs wholly in volatile memory of the appliance, the context memory is zeroised when generation ends, and the answer returns only through interface 230; this wording appears only in the claims. No appliance or model runtime exists: answers come from OpenRouter, greenai_nexus/apps/api/chat_engine.py:282); Page 48, Claims 33-34, Lines 7-8 (GPUs, TPUs or NPUs on fabric 212 with co-resident models; hot-swap manager 252, verifier 254, reporter 256); Page 49, Claim 44, Line 8 (predictive load balancing across accelerators 210a-210d, also in ¶[0065]. Adds: searched load balanc, priority queue, heapq, PriorityQueue in greenai_nexus/apps/api: none; the only load balancer mentioned is the E2E one in front of the PII service, PII_Guardrail/deploy/Caddyfile:3, which is not this); Page 50, Claim 50, Line 6 (model staged on the appliance while assembly continues; see NF-023) → NF-008
 - XR: Page 51, Claim 53, Line 2 (the appliance receives the junction temperature or power draw of accelerators 210; already named in the Page 32 XR above; checked again, none, see the NF-009 XR for this claim); Page 52, Abstract, Line 3 (appliance 200 with accelerators 210 and HSM 240) → NF-008
+- Team decision (19 Dec 2026): Under development. First, an inference engine running an open-weight model on our own GPU server, used by sovereign mode (NF-006); then the same on the institution's own GPU server for the on-premises version. Authors: keep it.
 
 ### NF-009 | Page 6, ¶[0024], Line 6 | 3 Objects of the invention
 - Theme: Admission control & budgets
@@ -217,6 +224,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 45, Claim 6, Lines 8-13 (estimate occupancy, compare with the role's allocation, reserve atomically, substitute or defer, reconcile with measured use); Page 45, Claim 7, Line 15 (dispatch, substitute or defer); Page 42, Table 7, row "Pre-dispatch budget and accelerator enforcement", Line 9 (see VI-033). Adds: Claim 6 says the remaining allocation is "expressed in units of capacity of the inference accelerators" (Line 10). So the coin hold that exists (VI-010), which ¶[0102] allows for external services, would still fall outside Claim 6 as worded, even if the description is reworded → NF-009
 - XR: Page 46, Claim 16, Line 9 and Page 49, Claim 43, Line 7 (substitution for a restricted request limited to on-premises models; deferral without sending the context out); Page 47, Claim 17, Line 1 (occupancy from model size, token lengths, key-value footprint and queue depth; see VI-025); Page 47, Claim 18, Line 2 (atomic reserve, measured use, reconcile; see VI-010); Page 47, Claim 25, Line 9 (dispatch, substitute or defer); Page 48, Claim 31, Line 5; Page 49, Claim 44, Line 8 (deferred requests kept in a premises-encrypted priority queue; allocation updated from measured accelerator use. Adds: searched defer and queue in greenai_nexus/apps/api/billing: the only queue is the email outbox (billing/deals.py:90, :413); a request is still sent or refused, server.py:2468-2477); Page 51, Claim 52, Line 1 (see VI-027) → NF-009
 - XR: Page 51, Claim 53, Line 2 (near the throttle point, lower the occupancy treated as available, then switch to a lower-cost model on fewer accelerators or lower the batch concurrency, so the accelerators never shut down from heat; also in ¶[0112], Page 32, Line 3. Checked again: nothing reads temperature or power in any of the four repos (searched thermal, junction, power draw, nvml, nvidia-smi, throttl; the only hits are email-sending and login limits, greenai_nexus/apps/api/notify/transports.py:25 and greenai_nexus/apps/api/migrations/036_login_rate_limits.sql:1); the only switch to a cheaper model is the coin-based Auto mode, off by default (ROUTER_ENABLED, greenai_nexus/apps/api/model_router/config/flags.py:21; server.py:1938; see VI-010); the only batch setting is the legal reranker's batch size, fixed at start-up and never lowered while running (greenai_legal/reranker_service.py:19; greenai_legal/qwen_reranker/compose.reranker.yaml:15 sets 1)) → NF-009
+- Team decision (19 Dec 2026): Not in our product as described. The product already checks the budget before each answer, in GreenAI coins. Budgets per role or department, accelerator units and a waiting queue are not planned. The document must change: see VI-010.
 
 ### NF-010 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Audit & cryptography
@@ -291,6 +299,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 44, Claim 3, Lines 7 and 9 (HSM 240 with keys 242-248, used to authenticate the session with gateway 100, unwrap encrypted weights 224 into accelerator memory, or sign the attestation record) → NF-014
 - XR: Page 47, Claim 23, Line 7 (mutually authenticated encrypted session between module 106 and HSM 240; a session that fails authentication is refused, never sent another way); Page 48, Claims 30 and 32, Lines 4 and 6 (as above); Page 48, Claim 35, Line 9 (store 220 encrypted at rest under HSM-held keys and checked continuously against passage content hashes; no passage has a content hash, NF-019); Page 50, Claim 50, Line 6 (weights 224 unwrapped for staging). Adds, on the legal search link: a comment in the legal service's compose file says an HTTPS gateway on its server is the public entry point (greenai_legal/retrieval_api/compose.yaml:10-12), but no such gateway configuration is in the repo, and the example legal address is plain HTTP to a local host name (greenai_nexus/.env.example:65); the live address is in the server's own .env, which was not opened, so whether that link uses TLS stays Unverified → NF-014
 - XR: Page 52, Abstract, Line 3 (HSM 240 in appliance 200) → NF-014
+- Team decision (19 Dec 2026): Under development – on-premises version. Authors: keep it, and allow "a hardware security module or an equivalent key store", so a software or cloud key store also fits.
 
 ### NF-015 | Page 18, ¶[0065], Line 4 | 7.3 On-premises inference appliance (Figure 3)
 - Theme: Hardware / deployment
@@ -324,6 +333,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 35, ¶[0126], Line 5 (Figure 5, step 510: query embeddings and a hybrid shortlist) → NF-017
 - XR: Page 37, ¶[0131], Line 2 (Figure 10: embedding generator 131, vector index 132a, lexical index 132b, combiner 132c; labels match the drawing); Page 38, ¶[0137], Line 7 (best mode: hybrid HNSW and BM25 indexes 226; only BM25 exists) → NF-017
 - XR: Page 46, Claim 9, Line 2 (hybrid index 132: nearest-neighbour vector index 132a plus lexical index 132b; only the lexical BM25 half exists) → NF-017
+- Team decision (19 Dec 2026): Under development. Meaning-based search (dense retrieval) will be added beside today's keyword search, and the two result lists merged. Authors: keep it in the document.
 
 ### NF-018 | Page 21, ¶[0079], Line 6 | 7.5 Retrieval, bounded iterative refill
 - Theme: Retrieval & entitlement
@@ -337,6 +347,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 36, ¶[0126], Line 1 (Figure 5 refill path, ended by a ceiling and a latency budget; see VI-030) → NF-018
 - XR: Page 37, ¶[0131], Line 2 (Figure 10, refill path back to search engine 132) → NF-018
 - XR: Page 50, Claim 47, Line 3 (share of excluded candidates measured; the store searched again at a greater depth until the target count, a depth ceiling or a time budget is reached; Figure 5 does not label the ceiling or the budget, VI-030) → NF-018
+- Team decision (19 Dec 2026): Not in our product. There is no per-passage access check, so the search is never repeated to replace removed passages. The document must change: remove the refill loop, including from Figures 5 and 10.
 
 ### NF-019 | Page 22, ¶[0080], Table 4, Line 3 | 7.5 Table 4, passage metadata schema
 - Theme: Retrieval & entitlement
@@ -347,6 +358,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Severity: Medium      - Related: NF-003, NF-012, NF-021
 - XR: Page 41, ¶[0146], Line 3 (Example 8: a passage with no sensitivity_hint. Adds: no passage has any sensitivity field, so the legal service has no default for a missing one; searched provenance, missing, default, sensitiv, hint in greenai_legal/retrieval_api/retrieval_service.py: the only hits are a JSON formatting default (:177) and the API-key check (:227-241)); Page 46, Claim 8, Line 1 (access lists or attribute rules mapped to individual passages) → NF-019
 - XR: Page 48, Claim 35, Line 9 (passage content hashes for integrity checks; there is no content_hash field); Page 50, Claim 46, Line 2 (passage tags absent, stale, or set on the whole document instead of the passage; no passage has any sensitivity tag today) → NF-019
+- Team decision (19 Dec 2026): Not in our product. Passages carry no access or sensitivity labels. The document must change: describe the fields that exist (a passage id, the collection, and legal details such as title, court, case number and source link).
 
 ### NF-020 | Page 23, ¶[0083], Line 2 | 7.5 Context assembly, step 550
 - Theme: Retrieval & entitlement
@@ -371,6 +383,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 36, ¶[0127], Line 2 (Figure 6, step 620: encoder 142 and rule and provenance engine 144 through gate 146); Page 37, ¶[0132], Line 3 (Figure 11, classifier blocks; labels match the drawing); Page 41, ¶[0144], Line 1 (Example 6: the deterministic personal-data detectors in engine 144 and encoder 142 both flag personnel data) → NF-021
 - XR: Page 41, ¶[0145]-[0147], Lines 2-4 (Examples 7-9: engine 144 finds no tag, and encoder 142 with gate 146 decides; in Example 9 a confidence below the threshold gives a fail-closed restricted class. Adds: the PII model gives no confidence score at all, as it picks one tag per token by argmax (PII_Guardrail/app/engine.py:56), so there is nothing to compare with a threshold); Page 42, Table 7, row "Assembled-context classification latency", Line 5 (encoder 142 running beside engine 144) → NF-021
 - XR: Page 46, Claim 13, Line 6 and Page 47, Claim 26, Line 10 (encoder 142 running beside engine 144; gate 146 gives restricted if either engine flags, or if confidence is below a set threshold. Adds: the PII model gives no confidence, as it picks one tag per token by argmax, PII_Guardrail/app/engine.py:56); Page 49, Claim 41, Line 5 (uncertainty or a classifier fault fails closed) → NF-021
+- Team decision (19 Dec 2026): Not in our product. There is no automatic classifier, so no rule engine or gate decides where a request goes; sovereign mode does (see NF-006). The document must change.
 
 ## Batch 6 (pages 26–30)
 
@@ -384,6 +397,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 39, ¶[0139] to Page 41, ¶[0144] (Examples 1-6 use the classes unrestricted (Example 1), restricted research (Examples 2, 3 and 4) and restricted personal data (Example 6); none exists) → NF-022
 - XR: Page 41, ¶[0145], Line 2 (Example 7: the compositional restricted class of Table 5); Page 41, ¶[0147], Line 4 (Example 9: the fail-closed restricted class) → NF-022
 - XR: Page 46, Claim 12, Line 5 (as above: restricted for exam material, personal data, unpublished research or confidential administrative records); Page 48, Claim 27, Line 1 (clearance token for unrestricted contexts); Page 49, Claim 45, Line 9 (the compositional class); Page 50, Claim 49, Line 5 (a clearance record written only for an unrestricted class) → NF-022
+- Team decision (19 Dec 2026): Not in our product. There are no sensitivity classes. The document must change: replace Table 5 with the two modes that decide where a request goes: standard (outside AI providers allowed) and sovereign (our own model only).
 
 ### NF-023 | Page 26, ¶[0093], Line 13 | 7.6 Streaming classification, early pinning and speculative staging (Figure 11)
 - Theme: Classification & PII
@@ -395,6 +409,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Figure 11 (PDF page 11), box 252 "staging on 200" → NF-023
 - XR: Page 37, ¶[0132], Line 3 (Figure 11: streaming early-pinning signal and speculative staging to manager 252; the drawing labels only "STAGING ON 200", VI-032); Page 38, ¶[0136], Line 2 (Figure 15: release or reassignment of an allocation staged for a displaced model) → NF-023
 - XR: Page 46, Claim 14, Line 7 (as above); Page 50, Claim 50, Line 6 (once dispatch is locked to interface 110, the model is staged while assembly continues: weights unwrapped, key-value pages pre-allocated, transport session opened) → NF-023
+- Team decision (19 Dec 2026): Not in our product. Passages are not classified while they arrive, and no model is pre-loaded early. The document must change: remove the streaming mode, including from Figure 11.
 
 ## Batch 7 (pages 31–35)
 
@@ -409,6 +424,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 37, ¶[0133], Line 4 (Figure 12 restated; adds the reconciliation feed from telemetry reporter 256, which the drawing does not label, VI-032) → NF-024
 - XR: Page 45, Claim 6, Line 10 and Claim 7, Line 15 (allocation tied to the role of the requesting principal; there is no role tier, and the hold checks one user's wallet) → NF-024
 - XR: Page 49, Claim 42, Line 6 (as above; adds a periodic reset and an optional soft-quota alert per tier, see VI-026); Page 49, Claim 44, Line 8 (allocation updated from measured accelerator use) → NF-024
+- Team decision (19 Dec 2026): Not in our product. Budgets are GreenAI coins per user; there are no institution, department or role budget levels. The document must change: describe the coin wallet and the free-use limits (see VI-026).
 
 ### NF-025 | Page 33, ¶[0116], Table 6, Line 5 | 7.9 Table 6, audit record fields
 - Theme: Audit & cryptography
@@ -428,6 +444,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Why it matters: The best-mode section should describe how the invention is actually carried out. What it describes is a planned on-premises build; the product today runs as containers on rented servers and uses outside AI models. The legal weight of this is out of scope.
 - Suggested change for doc authors: Keep this as a planned embodiment, and add today's setup (containers on rented servers, outside models through OpenRouter, a self-hosted ranking model and PII model on a GPU server) as an embodiment too.
 - Severity: Medium      - Related: NF-001, NF-007, NF-008, NF-014, NF-011, NF-017
+- Team decision (19 Dec 2026): Under development – on-premises version. This hardware list describes the on-premises version (see NF-001). Authors: keep it, and add today's hosted setup as a second version: the product on rented servers, outside AI models, and our own ranking and personal-data models on a GPU server.
 
 ### NF-027 | Page 40, ¶[0143], Line 4 | 8.2 Example 5, embargoed past examination papers
 - Theme: Retrieval & entitlement
@@ -436,6 +453,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Why it matters: Time-based release is a mechanism of its own, not just a metadata field. Today single documents cannot be released at a set time; only a whole workspace can be opened or closed by date.
 - Suggested change for doc authors: Mark time-based passage release as planned, or present it as a future embodiment of the attribute rule in Table 4.
 - Severity: Medium      - Related: NF-019, NF-003, VI-006, VI-028
+- Team decision (19 Dec 2026): Not in our product. Single documents are not released at a set time; only a whole workspace can be opened or closed by date. The document must change: remove or reword Example 5.
 
 ## Batch 9 (pages 41–45)
 
@@ -505,3 +523,21 @@ Final check over all 27 NF and 34 VI entries. Nothing above was rewritten; this 
 - VI: 34 entries (High 5, Medium 18, Low 11). By category: Partial 18, Document defect 8, Wrong/contradicts 3, Unverified 2, Outdated 1, Ambiguous 1, Out of scope 1.
 
 **Summary for the manager.** The specification describes a hardware-based system run on the institution's own premises, but the product today is software on rented servers that sends every prompt to outside AI models, so none of the six independent claims describes it as it stands. Of the three core ideas, checking the budget before a request is sent exists in a simpler form (coins are held before each request and settled after it), while passage-by-passage access checks and the classification of the assembled text to decide where it may go are not built: access is decided per workspace, and the only content check is an optional masking of personal data in the user's own words. In all we found 27 features that are not built (8 High) and 34 issues with the text (5 High; 10 of them are about the document itself, such as blank placeholders and figure labels), and the authors should either mark the missing parts as planned or reword the description and claims to match the product.
+
+## Team decisions (19 December 2026)
+
+The team decided on each High entry; the decision is the last line of the entry ("Team decision"). It replaces any earlier "Suggested change" on the same entry. Statuses:
+- **Build**: the team will build it; the document keeps it as part of the invention. It stays "not implemented" in this review until the code exists and is checked.
+- **Build, on-premises version**: applies when the product is installed on an institution's own servers and hardware; the document keeps it.
+- **Not planned**: the document must change; the change is described under the VI entry named in the decision.
+
+Decided: NF-001, NF-007, NF-014 (Build, on-premises version); NF-006, NF-008 (Build); NF-003, NF-005, NF-009 (Not planned). Medium and Low entries are not decided yet.
+
+## Team decisions: new labels and Medium, part 1 (19 December 2026)
+
+At the user's request the NF labels were renamed, so the manager sees clearly what we build and what is not ours:
+- **Under development** (was "Build"): we will build it; the document keeps it as part of the invention. This review still counts it as not implemented until the code exists and is checked; then it is marked "Built (checked)".
+- **Under development – on-premises version** (was "Build, on-premises version"): built for institutions that install the product on their own servers and hardware.
+- **Not in our product** (was "Not planned"): not a feature of our app; the document must change, as the named VI entry says.
+
+The High decision lines above were renamed to these labels. Medium, part 1 decided: NF-017 (Under development); NF-026 (Under development – on-premises version); NF-004, NF-018, NF-019, NF-021, NF-022, NF-023, NF-024, NF-027 (Not in our product). Medium, part 2 (NF-010, NF-011, NF-012, NF-013, NF-015, NF-016, NF-020, NF-025) and the Low entries are not decided yet.

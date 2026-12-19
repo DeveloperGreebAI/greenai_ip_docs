@@ -113,6 +113,15 @@ In this table, "nexus `X`" means `greenai_nexus/apps/api/X`, except `infra/`, `t
 **Cross-reference line** (appended when a later page repeats a known item):
 `- XR: Page 45, Claim 1 → NF-001, VI-003 (adds: "<new detail, if any>")`
 
+**Team decision line** (added after verification, when the team decides on an entry; it is the entry's last line and replaces its "Suggested change"):
+`- Team decision (19 Dec 2026): <Status>. <what the team will do or what the authors must change>`
+- NF statuses: **Under development** (will be built; the document keeps it as part of the invention; the review still says "not implemented" until the code exists and is checked, then "Built (checked)") · **Under development – on-premises version** (applies to an install on the institution's own servers and hardware; the document keeps it) · **Not in our product** (not a feature of our app; the document must change; name the VI entry that says how).
+- VI statuses: **Change the document** · **Keep in the document – under development** (the statement stays because the feature will be built; name the NF entry).
+- Google Doc: each tab has a "Decision summary" under the legend (Heading 2, one Heading 3 per status, a bullet "ID – short title" with the ID in bold). Add each newly decided entry to it.
+- Never mark a feature as built in the review before the code is checked.
+- Artifact JSON: add `"status"` and `"decision"` to the entry. Google Doc: a line `{"kind":"nf","xr":"NF-003","label":"Team decision","text":"Not in our product. ..."}` for the helper.
+- The team's product positions behind the High decisions are in findings/PROGRESS.md ("Team decisions").
+
 **VI categories** (use exactly one): `Wrong/contradicts` · `Outdated` · `Partial` · `Ambiguous` · `Unverified` · `Out of scope` · `Document defect` (placeholder, internal inconsistency, numbering).
 
 **Severity:**

@@ -48,6 +48,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 39, ¶[0139] to Page 41, ¶[0144] (Examples use roles STUDENT, FACULTY, RESEARCHER and ADMINISTRATOR, departments LAW and CHEMICAL_ENG, group HR_COMPLIANCE and a laboratory identifier; none is built in; an institution could only name organisation-tree nodes this way) → VI-004
 - XR: Page 45, Claims 6 and 7, Lines 10 and 15 (allocation tied to the user's role); Page 46, Claim 8, Line 1 (directory store defining roles of principals; today one fixed account role plus free-text node names) → VI-004
 - XR: Page 47, Claim 19, Line 3 (roles faculty, student, researcher, administrator and institutional leader; none is built in) → VI-004
+- Team decision (19 Dec 2026): Change the document. Roles are a tree the institution builds: Admin at the top, then Sub-admins and custom roles it names itself (for example Faculty or Student), as many levels deep as needed, with users under them. There are no fixed built-in faculty or student roles. Correction to the Code reality above: the tree also has Sub-admin nodes; the node types are Admin, Sub-admin, Custom and User. (greenai_nexus/apps/api/migrations/007_organization_role_hierarchy.sql:12; server.py:1663-1676: a Sub-admin or Custom node goes under an Admin, Sub-admin or Custom node, and an Admin is always a root)
 
 ### VI-005 | Page 3, ¶[0007], Line 4 | 2.2 Institutional requirements
 - Theme: Identity, portal & integration
@@ -76,6 +77,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 43, Claim 1, Line 6; Page 43, Claim 2, Line 14; Page 44, Claim 4, Line 16; Page 45, Claim 5, Line 3; Page 46, Claim 8, Line 1 (today access is decided per workspace, not per passage) → VI-006
 - XR: Page 46, Claims 9-11, Lines 2-4; Page 47, Claim 24, Line 8; Page 49, Claim 43, Line 7 (today access is decided per workspace, not per passage) → VI-006
 - XR: Page 52, Abstract, Line 3 (entitlement evaluated individually for each candidate passage; today access is decided per workspace; see NF-003) → VI-006
+- Team decision (19 Dec 2026): Change the document. Passage-by-passage access is not part of the product. Describe access as it is: users reach a workspace through their organisation unit, and everything in that workspace can be searched for them. Note for the authors: this is core contribution 1, named in the title and in independent Claims 1, 2, 4 and 5, so the title, those claims and the novelty argument (Table 1 calls workspace-level access prior art) need rewriting.
 
 ### VI-007 | Page 6, ¶[0022], Line 4 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -92,6 +94,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 43, Claim 1, Line 8; Page 45, Claim 5, Line 5 (adds: Claim 5 sets its classification apart from one "of the request alone"; today the only content check is of the user's request, and only when PII_GUARD is switched on, greenai_nexus/apps/api/model_router/config/flags.py:39-43) → VI-007
 - XR: Page 49, Claim 40, Line 4 (a benign request that pulls in a restricted passage; the only check today sees the request, not the passage); Page 50, Claim 46, Line 2 (classification of the context's text; today only the user's message text is checked, and only when PII_GUARD is on, greenai_nexus/apps/api/model_router/config/flags.py:39-43) → VI-007
 - XR: Page 52, Abstract, Line 3 (classification of the assembled context "rather than of the request alone"; today the only content check reads the user's own words and is off by default) → VI-007
+- Team decision (19 Dec 2026): Change the document. There is no automatic classification of the assembled text; describe sovereign mode instead (NF-006). Our self-hosted personal-data detector stays an optional masking step and does not choose where a request goes. Note for the authors: this is core contribution 2, in the title and in Claims 1, 2, 4 and 5.
 
 ### VI-008 | Page 9, Table 2, Line 6 | 5.1 Table 2, row "Pipeline ordering"
 - Theme: Classification & PII
@@ -111,6 +114,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 37, ¶[0135], Line 6 and Page 38, Line 1 (Figure 14, messages 1401-1418, restates steps 410-470; the drawing matches the text: seven lifelines, all 18 messages in order, and only 1411, 1412 and 1414 drawn as broken lines) → VI-008
 - XR: Page 43, Claim 1, Lines 6-10 and Page 45, Claim 5, Lines 3-6 (order: retrieve, check each passage, exclude, assemble, classify, then select. Today the PII check runs before retrieval, greenai_nexus/apps/api/server.py:2170-2179 and :2266-2324, and there is no per-passage check and no classification after assembly) → VI-008
 - XR: Page 52, Abstract, Line 3 (order restated: discard non-entitled passages before assembly, classify the assembled context, then route; the code checks the user's words first, then searches, then sends to the outside model) → VI-008
+- Team decision (19 Dec 2026): Change the document. Describe the real order: check the user's access to the workspace and their coins, optionally mask personal data, search the workspace, then send to the model the mode allows (our own model in sovereign mode, an outside provider otherwise).
 
 ### VI-009 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -127,6 +131,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 43, Claim 1, Line 10; Page 44, Claim 2, Line 1; Page 45, Claim 5, Line 6 (sending on interface 120 inhibited; the only related control is the "sovereign" software setting, which still sends to OpenRouter) → VI-009
 - XR: Page 46, Claim 15, Line 8; Page 48, Claim 27, Line 1; Page 49, Claims 40-41, Lines 4-5 (sending on interface 120 inhibited; today only the "sovereign" software setting exists, and it still sends to OpenRouter) → VI-009
 - XR: Page 52, Abstract, Line 3 (a restricted context goes only through interface 110 while interface 120 is inhibited; today every answer comes from one outside service, OpenRouter) → VI-009
+- Team decision (19 Dec 2026): Change the document. Today "sovereign" is only a setting, and messages still go to an outside provider. Once NF-006 is built, sovereign data stays on our own server. Physical separation applies only to the on-premises version (NF-001).
 
 ### VI-010 | Page 6, ¶[0024], Line 6 | 3 Objects of the invention
 - Theme: Admission control & budgets
@@ -147,6 +152,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 45, Claim 6, Lines 11-13 (atomic reserve: matches for coins, the wallet row is locked first, greenai_nexus/apps/api/billing/wallet.py:67-71, :375-413; reconcile with consumption measured by controller 250: the hold is settled against the cost OpenRouter reports, server.py:541-553, not against accelerator use; substitute: only in Auto, which needs ROUTER_ENABLED, off by default; defer: none); Page 45, Claim 7, Line 15 (dispatch, substitute or defer: no deferral, a request is sent or refused, server.py:2468-2477) → VI-010
 - XR: Page 46, Claim 16, Line 9 and Page 49, Claim 43, Line 7 (the step-down list for a restricted request limited to on-premises models; today's Auto step-down is not filtered by any class and has no on-premises model); Page 47, Claim 18, Line 2 (reserve atomically, then reconcile with measured use: matches for coins, settled against the cost OpenRouter reports, greenai_nexus/apps/api/billing/wallet.py:375-413, :427-510); Page 47, Claim 25, Line 9 (dispatch, substitute or defer: no deferral); Page 49, Claim 44, Line 8 (allocation updated from actual use: the coin balance is updated from the real cost after each answer, not from accelerator use) → VI-010
 - XR: Page 51, Claim 53, Line 2 (switch to a lower-cost model when the accelerators run hot or draw too much power; the only step-down today is the coin-based Auto mode, off by default, and nothing reads temperature or power; see the NF-009 XR for this claim) → VI-010
+- Team decision (19 Dec 2026): Change the document to describe what exists: before each answer the product estimates the most it can cost in GreenAI coins and holds that amount; afterwards the real cost is settled; users can keep going as long as they have coins; free use has weekly and per-session limits for each person; a cheaper option is chosen automatically only in Auto mode. Budgets per role or department, accelerator units and a waiting queue are not planned. Note for the authors: reword Claim 6 from "units of capacity of the inference accelerators" to a resource cost such as credits.
 
 ### VI-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -175,6 +181,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 39, ¶[0139], Line 5 (Example 1: classifier under 50 ms on a 4,000-token context; no such classifier exists, so this cannot be measured) → VI-012
 - XR: Page 42, Table 7, rows "Passage-level entitlement evaluation latency", "Assembled-context classification latency" and "Combined added latency", Lines 4-6 (under 20 ms per candidate, under 50 ms for about 4,000 tokens, tens of milliseconds in all; not measured; see VI-033) → VI-012
 - XR: Page 50, Claim 50, Line 6 (staging shortens the time to the first answer word; not measured) → VI-012
+- Team decision (19 Dec 2026): Change the document. Reword the promise to what remains: choosing the mode (standard or sovereign) adds no noticeable delay. The per-passage check and the classifier it also covered are not in our product.
 
 ## Batch 3 (pages 11–15)
 
@@ -189,6 +196,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 19, ¶[0069], Line 8 (evaluator 134 checks the principal's roles and attributes in directory store 300 or cache 136) → VI-013
 - XR: Page 44, Claim 4, Line 15; Page 46, Claim 8, Line 1 (directory store 300 with roles and access lists or attribute rules per passage; today the organisation tree decides access per workspace only); Page 42, Table 7, Line 4 (in-memory indexed directory store 300 and epoch-synchronised cache 136; neither exists) → VI-013
 - XR: Page 46, Claims 10-11, Lines 3-4 (in-memory indexed directory store 300 with cache 136); Page 48, Claim 36, Line 10 (directory 300 synced with an identity provider; users are added by hand or by bulk import, NF-011) → VI-013
+- Team decision (19 Dec 2026): Change the document. The directory is the organisation tree kept by the product: the institution, sub-admins, custom roles and users, with workspace access, allowed models and tools, and coins set per node and passed down the tree. There are no per-passage rights. Sync with the institution's own sign-in system depends on NF-011, not yet decided.
 
 ### VI-014 | Page 14, Table 3, Line 24 | Master reference numeral index (Table 3), rows "160 | Pre-dispatch admission controller | 700" and "200 | On-premises inference appliance | 710–760"
 - Theme: Document defects
@@ -240,6 +248,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe the signed session as the identity assertion, with one role and the organisation node. Mark identity-provider sign-in, role sets and request correlation ids as planned.
 - Severity: Medium      - Related: NF-011, VI-004, VI-013
 - XR: Page 47, Claim 21, Line 5 (voice or multimodal input turned into text on the premises before retrieval. Adds: the portal has no voice recording or speech-to-text: searched getUserMedia, MediaRecorder, SpeechRecognition, microphone, whisper, transcri in greenai_nexus/apps: no such code. An uploaded audio file is sent to the outside model with an instruction to transcribe or analyse it (greenai_nexus/apps/api/server.py:283, :346), so the audio goes to an outside provider) → VI-018
+- Team decision (19 Dec 2026): Change the document. Describe sign-in as it is: after login the product issues a signed session that carries the user, their role and their place in the organisation tree, and checks it on every request. Uploaded audio is sent to the AI model as audio, not turned into text first. Sign-in through the institution's own system depends on NF-011, not yet decided.
 
 ### VI-019 | Page 18, ¶[0064], Line 3 | 7.3 On-premises inference appliance (Figure 3)
 - Theme: Document defects
@@ -261,6 +270,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: State the real pipeline (route, BM25, remove repeats, 100 candidates, rerank, top 20), or present the doc's numbers as an example of a planned embodiment.
 - Severity: Medium      - Related: NF-017, NF-018
 - XR: Page 23, ¶[0084], Line 3 (shortlist of 25 to 50) → VI-020
+- Team decision (19 Dec 2026): Keep in the document – under development. Meaning-based search is being added (see NF-017). Authors: widen the example shortlist from "25 to 50" to "25 to 100", because the search keeps 100 candidates before ranking; the top 20 after ranking go to the AI.
 
 ### VI-021 | Page 23, ¶[0083], Line 2 | 7.5 Context assembly, steps 540-550
 - Theme: Retrieval & entitlement
@@ -271,6 +281,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe today's assembly as it is; keep entitlement and token budgeting as planned.
 - Severity: Medium      - Related: NF-020, NF-003, VI-008
 - XR: Page 43, Claim 1, Line 7 (steps 430/550); Page 43, Claim 2, Line 15 (context assembler 135); Page 45, Claim 5, Line 4 (assembly exists, without the entitlement step before it) → VI-021
+- Team decision (19 Dec 2026): Change the document. Describe assembly as it is: our own ranking model re-orders the passages, exact repeats are removed, a fixed number is kept, and each passage gets a numbered source with a link; if none are found, the chat goes on without sources. There is no access check before assembly. Near-duplicate removal and a token budget depend on NF-020, not yet decided.
 
 ### VI-022 | Page 21, ¶[0076], Line 3 | 7.5 Retrieval, query embedding generator 131
 - Theme: Routing & egress
@@ -292,6 +303,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Figure 11 (PDF page 11), box 142 → VI-023
 - XR: Page 42, Table 7, row "Assembled-context classification latency", Line 5 (adds: Table 7 calls encoder 142 "quantised". No quantisation step was found for the PII model (searched quant, int8 in PII_Guardrail: none), and its ONNX file is noted as about 230 MB (PII_Guardrail/Dockerfile:12), which matches full 32-bit weights for 58M parameters) → VI-023
 - XR: Page 46, Claim 13, Line 6 and Page 47, Claim 26, Line 10 (a lightweight transformer encoder 142 on the assembled context; the PII encoder reads the user's message only) → VI-023
+- Team decision (19 Dec 2026): Change the document. Our self-hosted personal-data model finds words such as names, phone numbers and ID numbers and masks them; it does not give the text a sensitivity class and does not choose where a request goes. Describe it that way.
 
 ## Batch 6 (pages 26–30)
 
@@ -305,6 +317,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium      - Related: NF-022, NF-005, VI-023, VI-007
 - XR: Page 40, ¶[0144], Line 5 to Page 41, Line 1 (Example 6: employee names and personnel case ids keep the request on premises. Adds: today such passages come from search and are never checked, since only the user's message goes to the PII service (greenai_nexus/apps/api/model_router/privacy/__init__.py:22); and even in the user's message, names (PERSON) are left unmasked by default (greenai_nexus/.env.example:123-125)) → VI-024
 - XR: Page 46, Claim 12, Line 5 (personal data as a restricted trigger; today, personal data that is found is masked, not routed) → VI-024
+- Team decision (19 Dec 2026): Change the document. Replace RESTRICTED_PII with what exists: 27 personal-data types that can be masked before the text goes to an outside model. Private records are protected by choosing sovereign mode (NF-006), not by an automatic class.
 
 ### VI-025 | Page 29, ¶[0102], Line 6 | 7.8 Pre-dispatch cost estimate Cest, step 710 (Figure 7)
 - Theme: Admission control & budgets
@@ -318,6 +331,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 32, ¶[0113], Line 4 (adds: the gap between actual and estimated use is fed back into a rolling calibration model. Not found: the estimate uses the current price list and fixed answer caps, and settling does not change later estimates. Searched calibrat, residual, ewma, rolling in greenai_nexus/apps/api/billing and included; the only "calibrated" code scores model quality for the router, model_router/selection/scoring.py:7) → VI-025
 - XR: Page 45, Claim 6, Line 9 (expected occupancy from compute tier, context token length, predicted output length, key-value cache footprint and queue depth; today: price per token times estimated input and maximum output tokens, greenai_nexus/apps/api/billing/estimate.py:411-459, with no footprint or queue term) → VI-025
 - XR: Page 47, Claim 17, Line 1 (as above) → VI-025
+- Team decision (19 Dec 2026): Change the document. Present the cost estimate as it is: the most an answer can cost, in GreenAI coins, from the model's price per token times the input tokens and the maximum answer tokens. Remove the accelerator-memory and queue terms.
 
 ## Batch 7 (pages 31–35)
 
@@ -330,6 +344,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe the included-use limits (monthly budget, personal sub-budget, weekly and 5-hour limits per person, 80 per cent alert) as an embodiment of the ledger, and mark department and role tiers as planned.
 - Severity: Medium      - Related: NF-024, VI-010, NF-009
 - XR: Page 49, Claim 42, Line 6 (each tier with a periodic reset and an optional soft-quota alert; these exist only for included use, which is off by default) → VI-026
+- Team decision (19 Dec 2026): Change the document. Describe the limits that exist: paid use is limited only by the user's coins; free use has a monthly platform budget, a personal sub-budget, a weekly and a 5-hour limit per person, and an alert at 80 per cent of a budget. There are no institution, department or role levels (see NF-024).
 
 ### VI-027 | Page 32, ¶[0111], Line 2 | 7.8 Output-token ceiling derived from the reservation (Figure 7, step 740)
 - Theme: Admission control & budgets
@@ -342,6 +357,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Figure 7 (PDF page 7), "Derive output-token ceiling" at step 740 → VI-027
 - XR: Page 36, ¶[0128], Line 3 (Figure 7: output-token ceiling derived at step 740 and sent with the dispatch; matches in coins, as above) → VI-027
 - XR: Page 51, Claim 52, Line 1 (as above. Adds: the claim says use "cannot exceed the reservation"; today the real cost can pass the hold, and the extra is taken from free coins or logged as a loss, greenai_nexus/apps/api/billing/wallet.py:486-491; see item 3) → VI-027
+- Team decision (19 Dec 2026): Change the document. Present the answer-length cap as it is: every call carries a maximum answer length sized from the coins held (or the free budget left), so the hold normally covers the whole cost; if coins are short, the answer is shortened. Reword Claim 52 from a memory-based ceiling to a cost-based one.
 
 ### VI-028 | Page 34, ¶[0119], Line 2 | 7.10 Domain workflows through portal 500
 - Theme: Identity, portal & integration
@@ -353,6 +369,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium      - Related: NF-002, VI-005
 - XR: Page 40, ¶[0143], Line 4 (Example 5: an examination-revision workflow on portal 500; none built in) → VI-028
 - XR: Page 47, Claim 19, Line 3 (grading rubrics and course materials; the only rubric in the code is E-moot's marking rubric for human judges); Page 49, Claim 38, Line 2 (teaching, research and administrative workflows) → VI-028
+- Team decision (19 Dec 2026): Change the document. Workflows are workspaces an institution sets up (instructions, starter prompts, models and tools, switched on for chosen parts of the organisation tree). Built in today: legal research and moot court. Present the other workflows as examples an institution may set up.
 
 ### VI-029 | Page 34, ¶[0120], Line 3 | 7.10 Multi-tenant consortia and non-LLM workloads
 - Theme: Identity, portal & integration
@@ -363,6 +380,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe today's multi-institution model (top units with their own billing and workspaces, admins limited to their branch) as an embodiment, and mark network, key and knowledge separation per tenant as planned.
 - Severity: Medium      - Related: VI-016, NF-014, NF-003, VI-013, VI-018
 - XR: Page 49, Claim 39, Line 3 (as above) → VI-029
+- Team decision (19 Dec 2026): Change the document. Describe today's sharing: several institutions can use one system; each is its own top-level node with its own plans, coins and workspaces, and its admins see only their own institution. They share the servers and one database. Full separation (own network, keys and documents) comes with the on-premises version (NF-001).
 
 ### VI-030 | Page 35, ¶[0124], Line 3 | 7.11 Figures 3, 5 and 15 against their descriptions
 - Theme: Document defects
@@ -407,6 +425,7 @@ XR lines were added under VI-004, VI-006, VI-007, VI-008, VI-009, VI-010, VI-011
 - Why it matters: The table reads like measured results. Most rows are targets for parts that are not built yet, and only the budget row has any test behind it.
 - Suggested change for doc authors: Label the table clearly as design targets, not measurements, or drop the rows for parts not yet built. Once they are built, add measured figures with the test setup.
 - Severity: Medium      - Related: VI-012, NF-016, NF-003, NF-005, NF-007, NF-009, NF-013, VI-027
+- Team decision (19 Dec 2026): Change the document. Remove rows 1 to 4 of Table 7 (per-passage check time, classification time, combined delay, passage isolation), which describe features not in our product, and label rows 5 to 7 clearly as design targets, not measurements.
 
 ## Batch 10 (pages 46–50)
 
@@ -481,3 +500,17 @@ Final check over all 27 NF and 34 VI entries. Nothing above was rewritten; this 
 - VI: 34 entries (High 5, Medium 18, Low 11). By category: Partial 18, Document defect 8, Wrong/contradicts 3, Unverified 2, Outdated 1, Ambiguous 1, Out of scope 1.
 
 **Summary for the manager.** The specification describes a hardware-based system run on the institution's own premises, but the product today is software on rented servers that sends every prompt to outside AI models, so none of the six independent claims describes it as it stands. Of the three core ideas, checking the budget before a request is sent exists in a simpler form (coins are held before each request and settled after it), while passage-by-passage access checks and the classification of the assembled text to decide where it may go are not built: access is decided per workspace, and the only content check is an optional masking of personal data in the user's own words. In all we found 27 features that are not built (8 High) and 34 issues with the text (5 High; 10 of them are about the document itself, such as blank placeholders and figure labels), and the authors should either mark the missing parts as planned or reword the description and claims to match the product.
+
+## Team decisions (19 December 2026)
+
+The team decided on each High entry; the decision is the last line of the entry ("Team decision"). It replaces any earlier "Suggested change" on the same entry. Status **Change the document**: the authors change the text as the decision says.
+
+Decided: VI-006, VI-007, VI-008, VI-009, VI-010 (all Change the document). Features the product has but the document does not mention (for example free use with weekly and per-session limits) will be filed after a separate code sweep. Medium and Low entries are not decided yet.
+
+## Team decisions: new label and Medium, part 1 (19 December 2026)
+
+A second VI label was added at the user's request:
+- **Keep in the document – under development**: the text stays, because we will build the feature (the NF entry named in the decision tracks it).
+- **Change the document**: the authors change the text as the decision says.
+
+Medium, part 1 decided: VI-020 (Keep in the document – under development); VI-004, VI-012, VI-013, VI-018, VI-021, VI-023, VI-024, VI-025, VI-026, VI-027, VI-028, VI-029, VI-033 (Change the document). VI-004's decision corrects its Code reality: the organisation tree also has Sub-admin nodes. Medium, part 2 (VI-011, VI-017, VI-022, VI-031) and the Low entries are not decided yet.
