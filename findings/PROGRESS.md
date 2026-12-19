@@ -3,7 +3,7 @@
 Rules and per-batch steps: `.claude/plans/00_master_plan.md` (the batch steps are in plans 01, 02 and 03).
 Never redo a batch marked **Done**. Update this file at the end of every batch.
 
-**Next IDs:** NF-024 · VI-026
+**Next IDs:** NF-028 · VI-033
 
 | Batch | Pages | ¶ / claims | Status | NF added | VI added | Date |
 |---|---|---|---|---|---|---|
@@ -14,8 +14,8 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 | 4 | 16–20 | ¶56–75 | Done | 3 | 3 | 19 Dec 2026 |
 | 5 | 21–25 | ¶76–90, Table 4 | Done | 5 | 4 | 19 Dec 2026 |
 | 6 | 26–30 | ¶91–106, Table 5 | Done | 2 | 2 | 19 Dec 2026 |
-| 7 | 31–35 | ¶107–126, Table 6 | Not started | | | |
-| 8 | 36–40 | ¶127–144 | Not started | | | |
+| 7 | 31–35 | ¶107–126, Table 6 | Done | 2 | 5 | 19 Dec 2026 |
+| 8 | 36–40 | ¶127–144 | Done | 2 | 2 | 19 Dec 2026 |
 | 9 | 41–45 | ¶145–148, Table 7, Claims 1–8 | Not started | | | |
 | 10 | 46–50 | Claims 9–52 | Not started | | | |
 | 11 | 51–52 | Claim 53, Abstract, consolidation | Not started | | | |
@@ -84,12 +84,31 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
 - For Batch 7 (ledger ¶107+): estimate code is greenai_nexus/apps/api/billing/estimate.py (text_hold :411); included use has its own USD worst case (included/estimate.py:1-16) against a monthly budget.
 
+**Batch 7 (19 Dec 2026):**
+- Covered ¶[0107] (Page 30, Line 7) to ¶[0126] (Page 35, Line 5, ending on Page 36, Line 1). Batch 8 starts at ¶[0127] (Page 36, Line 2).
+- New: NF-024 four-tier ledger (Claim 42; coins go down the tree in advance, a request checks one wallet); NF-025 Table 6 audit fields (4 of 7 groups partly stored); VI-026 Arem (included use takes the tighter of a monthly budget, a personal sub-budget and weekly/5-hour limits per person, with an 80% alert; off by default); VI-027 output-token ceiling (Claim 52: max_tokens always sent and sized from the coin hold, but in money, enforced by the provider, overruns logged as losses); VI-028 workflows (only legal research and moot court are built in; adoption path out of scope); VI-029 multi-tenancy (root nodes in one database, no network or key separation; Claim 39); VI-030 Figures 3, 5 and 15 lack details their descriptions claim (Document defect).
+- XR lines added under NF-001, 003, 004, 008, 009, 010, 011, 012, 013, 014, 017, 018, 020 and VI-008, 010, 016, 025.
+- Correction recorded in the VI-010 XR: a manually chosen model is no longer simply refused when coins are short; it answers in shorter form (billing/estimate.py:476-491). Auto step-down needs ROUTER_ENABLED, off by default (server.py:1937-1940); its live value is Unverified.
+- Figures 1, 2, 4 and 12 match ¶[0122]-[0125] and ¶[0107] (text check only, no PNGs).
+- Not filed (implemented): atomic check-and-reserve (wallet row lock, wallet.py:67-71, :375-413); settle after the answer (wallet.py:427-510); user notice of a step-down (app.js:1151-1162).
+- Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
+- For Batch 8 (¶127+): Figure 7 text (¶128) shows the output-token ceiling, now covered by VI-027; Fig 8/9 examples map to NF-003/NF-005. Example 3 (budget exhaustion) should XR to NF-009, VI-010, VI-027; time embargo (Example 5): grep embargo, valid_from, release_at.
+
+**Batch 8 (19 Dec 2026):**
+- Covered ¶[0127] (Page 36, Line 2) to ¶[0144] (Page 40, Line 5, ending on Page 41, Line 1). Batch 9 starts at ¶[0145] (Page 41, Line 2).
+- New: NF-026 best-mode hardware (¶137; every hardware item missing; containers and BM25 are the only matches; today's setup is rented servers, as stated by the team); NF-027 time embargo on passages with policy-epoch release (Example 5; only whole workspaces have start and end dates, workspace_access.py:40-47); VI-031 zero-training terms for external services (only included use sends data_collection "deny", included/privacy.py:28-32, server.py:2413-2427; paid chat sends none; the OpenRouter account setting is Unverified; privacy.html:40 promises no training to all); VI-032 Figures 6, 7, 10, 11 and 12 lack labels their descriptions claim (Document defect).
+- XR lines added under NF-003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 017, 018, 021, 022, 023, 024 and VI-004, 006, 008, 010, 012, 016, 024, 027, 028, 030.
+- Figures: 8, 9, 13 (apart from tenants, VI-016) and 14 match. Figure 14 broken lines checked from the PDF drawing commands: only 1411, 1412 and 1414 are dashed, as ¶[0135] says. Figure 15 restated in ¶[0136]: XR to VI-030.
+- Examples 1–6, "would today's code behave as described?": none would. 1: exam passages kept (NF-003). 2: retrieved memo never classified, goes out (NF-005). 3: no on-premises step-down or queue; Auto step-down, shorter answer, or refusal naming the coins needed (NF-009 XR). 4: labs separable only by workspace (VI-006 XR). 5: no embargo (NF-027). 6: retrieved personnel text never checked; names unmasked by default (VI-024 XR).
+- Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
+- For Batch 9 (¶145–148, Table 7, Claims 1–8): Example 7 maps to the compositional class (NF-005, NF-022), Example 8 (OCR, no metadata) to NF-012/NF-019, Example 9 (fail-closed) to VI-011/NF-021. Table 7 metrics: compare with VI-012 (latency, Unverified).
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797662362-00ee` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797662364-991d` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797665147-847d` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797665149-88cf` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

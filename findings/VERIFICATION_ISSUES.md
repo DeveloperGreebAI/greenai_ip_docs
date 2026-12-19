@@ -45,6 +45,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe roles as positions an institution defines in its organisation tree, or mark built-in faculty and student roles as planned.
 - Severity: Medium
 - XR: Page 15, ¶[0054], Line 6 (faculty, students, researchers, administrators, institutional leaders) → VI-004
+- XR: Page 39, ¶[0139] to Page 41, ¶[0144] (Examples use roles STUDENT, FACULTY, RESEARCHER and ADMINISTRATOR, departments LAW and CHEMICAL_ENG, group HR_COMPLIANCE and a laboratory identifier; none is built in; an institution could only name organisation-tree nodes this way) → VI-004
 
 ### VI-005 | Page 3, ¶[0007], Line 4 | 2.2 Institutional requirements
 - Theme: Identity, portal & integration
@@ -68,6 +69,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 8, ¶[0035], Line 7 → VI-006
 - XR: Page 9, ¶[0039], Line 11 → VI-006
 - XR: Page 19, ¶[0069], Line 8 (step 420) → VI-006
+- XR: Page 40, ¶[0142], Line 3 (Example 4: two labs share one index with per-lab passage rules. Adds: today two labs can be kept apart only at workspace level, by giving each lab's organisation node its own workspace that searches a different search service (greenai_nexus/apps/api/database.py:1552-1563, :1844-1846); one shared index cannot be split by lab, and the same query gives the same context to everyone in the workspace) → VI-006
 
 ### VI-007 | Page 6, ¶[0022], Line 4 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -96,6 +98,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 17, ¶[0060], Line 1 (six stages in a strict, mandatory sequence); Page 19, ¶[0067], Line 6 to Page 21, ¶[0075], Line 1 (steps 410–470) (adds: the real chat path, in order: session check (greenai_nexus/apps/api/server.py:1838-1858); early coin check (:2159); PII check on user turns (:2172); Auto routing starts (:2195); legal search (:2268-2315), deduplicated and reranked by the legal service (greenai_legal/retrieval_api/retrieval_service.py:297, :304-317) and formatted with numbered source tags (greenai_nexus/apps/api/retrieval.py:161-189; chat_engine.py:669-686); coin hold on the final prompt (server.py:2468-2477); send to OpenRouter (chat_engine.py:282) and stream back (server.py:2698); settle (server.py:541-553). The assembler limits passages by count, top 20 (retrieval_service.py:34), not by a token budget. Admission after model choice matches ¶[0075]; the missing steps are the entitlement check (420) and classification of the assembled context (440)) → VI-008
 - XR: Page 24, ¶[0087], Line 3 (classification strictly after retrieval and assembly is "the architectural ordering upon which the present invention rests") → VI-008
 - XR: Page 26, ¶[0091], Line 3 (adds: a classifier placed before retrieval cannot see the combination; that is where the PII check runs today, greenai_nexus/apps/api/server.py:2170-2179, before retrieval at :2266-2324) → VI-008
+- XR: Page 35, ¶[0125], Line 4 (Figure 4 steps 410-470 restated; the text matches the drawing, step 460 in broken outline) → VI-008
+- XR: Page 37, ¶[0135], Line 6 and Page 38, Line 1 (Figure 14, messages 1401-1418, restates steps 410-470; the drawing matches the text: seven lifelines, all 18 messages in order, and only 1411, 1412 and 1414 drawn as broken lines) → VI-008
 
 ### VI-009 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -124,6 +128,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 11, ¶[0044], Line 2 → VI-010
 - XR: Page 11, ¶[0045], Line 3 (adds: the coin hold is atomic, as the wallet row is locked first, greenai_nexus/apps/api/billing/wallet.py:70, :375-400, but it checks only the user's own wallet. Coins can be handed down the organisation tree, greenai_nexus/apps/api/migrations/011_node_credit_budgets.sql:5, yet a hold does not check those node pools. Batch 7 checks the ledger in full) → VI-010
 - XR: Page 20, ¶[0073], Line 5 and Page 20, ¶[0074], Line 6 (adds: option (iii) now includes refusing, which is what the code does today: 402 or 409, greenai_nexus/apps/api/server.py:2468-2477. Reconciling from appliance telemetry corresponds to settling the hold against the cost OpenRouter reports, server.py:541-553) → VI-010
+- XR: Page 31, ¶[0108], Line 3 (atomic compare and reserve: matches for coins; the wallet row is locked before the check and the hold is written in the same transaction, greenai_nexus/apps/api/billing/wallet.py:67-71, :375-413; included use locks wallet, meter, budget and reservation in a fixed order, included/gate.py:6-12); Page 31, ¶[0109], Lines 4-6 and Figure 15 (adds: (a) the step-down to a cheaper option exists only in Auto mode, and Auto needs ROUTER_ENABLED, which is off by default; with it off, Auto is refused (greenai_nexus/apps/api/server.py:1937-1940; model_router/config/flags.py:19-21; greenai_nexus/.env.example:85); whether it is on in the live deployment is not visible (Unverified); (b) correction to the text above: a manually chosen model is no longer simply refused; when coins are short the same model answers in a shorter form with less thinking, and is refused only below a minimum length (billing/estimate.py:476-491); (c) the user is told "Auto used a lighter option to fit your coins" (greenai_nexus/apps/web/public/app.js:1151-1159); (d) the step-down list is not filtered by any classification and has no on-premises models, since there is one venue (NF-006, NF-008)); Page 32, ¶[0111], Line 2 (output-token ceiling; see VI-027); Page 32, ¶[0113], Line 4 (step 760: the hold is released and the real cost charged, wallet.py:427-510, to the user's wallet only, not to all tiers; NF-024) → VI-010
+- XR: Page 39, ¶[0139], Line 5 (Example 1: estimate 0.8 units against the 5.0 units left for the student's role and person, then reserve 0.8; matches for coins, but against one user's wallet with no role level, NF-024); Page 40, ¶[0141], Line 2 (Example 3; see the NF-009 XR) → VI-010
 
 ### VI-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -147,6 +153,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium      - Related: NF-003, NF-006
 - XR: Page 11, ¶[0046], Line 5 and Page 12, Line 1 (adds: targets of under 20 ms per candidate on a 25–50 shortlist, under 5 ms per directory lookup, and under 50 ms to classify about 4,000 tokens. Nothing measures these. The PII service times each call, PII_Guardrail/app/main.py:243-253, and has a load test with four short prompts and no stored results, PII_Guardrail/scripts/load_test.py:15-20, :72. Searched latency, p95, benchmark, perf_counter, elapsed in all four repos) → VI-012
 - XR: Page 23, ¶[0084], Line 3 (repeats under 5 ms per lookup and under 20 ms per candidate); Page 24, ¶[0089], Line 6 (repeats 4,000 tokens in under 50 ms) → VI-012
+- XR: Page 39, ¶[0139], Line 5 (Example 1: classifier under 50 ms on a 4,000-token context; no such classifier exists, so this cannot be measured) → VI-012
 
 ## Batch 3 (pages 11–15)
 
@@ -187,6 +194,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The figure list promises something the figure does not show.
 - Suggested change for doc authors: Add tenant boundaries to Figure 13, or remove "and multi-tenant boundaries" from its description.
 - Severity: Low
+- XR: Page 34, ¶[0120], Line 3 (multi-tenant deployments with per-tenant boundaries; Figure 13 still shows none; see VI-029) → VI-016
+- XR: Page 37, ¶[0134], Line 5 (Figure 13 description again says "multi-tenant institutional units"; the drawing still shows none) → VI-016
 
 ## Batch 4 (pages 16–20)
 
@@ -267,6 +276,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: A reader could take the privacy service's labels for RESTRICTED_PII. They overlap only in identity numbers, and they mask text instead of keeping it on the internal interface.
 - Suggested change for doc authors: Describe the 27 personal-data types as what exists today (masking, not routing), and keep RESTRICTED_PII as planned.
 - Severity: Medium      - Related: NF-022, NF-005, VI-023, VI-007
+- XR: Page 40, ¶[0144], Line 5 to Page 41, Line 1 (Example 6: employee names and personnel case ids keep the request on premises. Adds: today such passages come from search and are never checked, since only the user's message goes to the PII service (greenai_nexus/apps/api/model_router/privacy/__init__.py:22); and even in the user's message, names (PERSON) are left unmasked by default (greenai_nexus/.env.example:123-125)) → VI-024
 
 ### VI-025 | Page 29, ¶[0102], Line 6 | 7.8 Pre-dispatch cost estimate Cest, step 710 (Figure 7)
 - Theme: Admission control & budgets
@@ -277,3 +287,75 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Present the coin estimate (price per token × input tokens and maximum answer tokens) as the embodiment for external services, which ¶[0102] already allows; mark the occupancy, key-value memory and queue terms as planned.
 - Severity: Medium      - Related: NF-009, VI-010, NF-008
 - XR: Figure 7 (PDF page 7), step 710 "Estimate accelerator occupancy: tier, tokens, KV footprint, queue" → VI-025
+- XR: Page 32, ¶[0113], Line 4 (adds: the gap between actual and estimated use is fed back into a rolling calibration model. Not found: the estimate uses the current price list and fixed answer caps, and settling does not change later estimates. Searched calibrat, residual, ewma, rolling in greenai_nexus/apps/api/billing and included; the only "calibrated" code scores model quality for the router, model_router/selection/scoring.py:7) → VI-025
+
+## Batch 7 (pages 31–35)
+
+### VI-026 | Page 31, ¶[0107], Line 2 | 7.8 Effective remaining allocation Arem (Figure 12)
+- Theme: Admission control & budgets
+- Category: Partial
+- Doc says: Arem = min(Ainst, Adept, Arole, Aprin): the allocation left is the smallest headroom across the tiers, with soft-quota alerts (for example 80 per cent) and a reset schedule per tier (Page 30, Line 7 to Page 31, Line 2).
+- Code reality: Parts exist, in two separate systems. (1) Paid use (coins): the tree only hands out coins in advance; a request checks one wallet (NF-024). (2) Included (free) use does take the tighter of several limits: a monthly platform budget and, for personal accounts, a personal sub-budget ("what is left under the tighter of the two limits", greenai_nexus/apps/api/included/budget.py:39-50), plus a per-person limit over a one-week window and a 5-hour session window (included/meter.py:1-8). The week resets every Monday 00:00 India time and the budgets every month (meter.py:24-40). A background job sends one alert when a monthly budget reaches 80 per cent (included/jobs.py:38, :128-153). So soft-quota alerts and reset schedules exist for included use. Differences: the levels are platform, personal pool and person, not institution, department, role and person; a node can only switch included use on or off (included/eligibility.py:72), with no amount per node; the unit is US dollars of model price, not accelerator capacity; and included use is off by default (included/config.py:26).
+- Why it matters: The "smallest headroom across levels" idea is real, but only for included use, only when it is switched on, and with different levels.
+- Suggested change for doc authors: Describe the included-use limits (monthly budget, personal sub-budget, weekly and 5-hour limits per person, 80 per cent alert) as an embodiment of the ledger, and mark department and role tiers as planned.
+- Severity: Medium      - Related: NF-024, VI-010, NF-009
+
+### VI-027 | Page 32, ¶[0111], Line 2 | 7.8 Output-token ceiling derived from the reservation (Figure 7, step 740)
+- Theme: Admission control & budgets
+- Category: Partial
+- Doc says: Because the answer length Tout is only a prediction, the admission controller derives a hard output-token ceiling from the reserved headroom: the most output tokens whose key-value cache fits in the memory reserved. The ceiling is sent with the dispatch; runtime 252 stops generation at it and reports that it was applied, so the reservation is a true upper bound and out-of-memory errors are prevented. Claim 52 claims it (Page 51, Line 1). Figure 7 shows "Derive output-token ceiling".
+- Code reality: The same idea exists, in money instead of memory, and runs on every paid chat. A max_tokens cap is always sent with the model call, and the coin hold prices exactly that many output tokens, "so it is a true upper bound" (greenai_nexus/apps/api/billing/estimate.py:411-417; server.py:2441-2443, :2480). When the user's coins do not cover the full cap, max_tokens is cut to what the coins pay, and the call is refused only below a minimum useful length (estimate.py:476-491). Included use does the same against the remaining budget: its fit function returns the max_tokens that fit (included/estimate.py:200-209; server.py:2482). The portal tells the user when an answer was shortened or its thinking lowered (greenai_nexus/apps/web/public/app.js:1151-1162). Differences: (1) the ceiling comes from coins or dollars, not from key-value cache memory (no Kmem; VI-025); (2) the cap is enforced by the outside provider through OpenRouter, not by a runtime 252 we run (NF-008); (3) it is not a strict upper bound: the input size is estimated, so the real cost can pass the hold; the extra is taken from free coins, and what cannot be paid is logged as an "overrun" loss (billing/wallet.py:486-491); (4) for the highest thinking levels no cap is sent (estimate.py:433-434).
+- Why it matters: Claim 52 has a close real counterpart. The doc's version is about accelerator memory, so it does not describe what the product does.
+- Suggested change for doc authors: Describe the answer-length cap sized from the coin reservation as an embodiment of Claim 52 for external services, and keep the memory-based ceiling as planned.
+- Severity: Medium      - Related: NF-009, VI-025, NF-008, VI-010
+- XR: Figure 7 (PDF page 7), "Derive output-token ceiling" at step 740 → VI-027
+- XR: Page 36, ¶[0128], Line 3 (Figure 7: output-token ceiling derived at step 740 and sent with the dispatch; matches in coins, as above) → VI-027
+
+### VI-028 | Page 34, ¶[0119], Line 2 | 7.10 Domain workflows through portal 500
+- Theme: Identity, portal & integration
+- Category: Partial
+- Doc says: Through one portal the installation delivers structured workflows: curriculum planning, rubric-assisted grading, literature synthesis, grant drafting, examination-paper preparation, academic-integrity checks, legal research and administrative policy drafting, across several model families. It also describes an adoption path (faculty workshops, pilot, staged roll-out, subscription, custom departmental assistants). Claim 38 claims a portal presenting teaching, research and administrative workflows (Page 49, Line 2).
+- Code reality: The portal works through "workspaces": an admin creates a workspace with its own instructions (system prompt), starter prompts, logo, models and tools, and switches it on for chosen nodes of the organisation tree (greenai_nexus/apps/api/migrations/023_managed_workspaces.sql:2-30; 025_workspace_models_and_starters.sql; 043_workspace_assignment_access.sql:1-6). So an institution could set up any listed task as a workspace. Built in today: legal research (the Vidhilab legal workspace with the legal search service and clickable citations, migrations 048 to 055) and the E-moot moot-court workspace (057_emoot_workspace.sql), plus a general workspace and tools for files, images, slides, audio and video (044). The other seven workflows have no built-in workspace or code; a built-in teaching assistant workspace was removed (024_remove_builtin_teaching_workspace.sql:3). E-moot scores memorials against a rubric, but the marks are given by human judges, not by a model (E-moot/backend/app/modules/memorial_scoring/models.py:32, :57). Several model families: yes, through OpenRouter. The adoption path is a business process, not product code: Out of scope.
+- Why it matters: The list reads as features the product has. Only legal research (and moot court) ships today; the rest would be prompts an admin writes.
+- Suggested change for doc authors: Say that workflows are configurable workspaces, give legal research and moot court as built-in examples, and present the others as examples an institution may configure.
+- Severity: Medium      - Related: NF-002, VI-005
+- XR: Page 40, ¶[0143], Line 4 (Example 5: an examination-revision workflow on portal 500; none built in) → VI-028
+
+### VI-029 | Page 34, ¶[0120], Line 3 | 7.10 Multi-tenant consortia and non-LLM workloads
+- Theme: Identity, portal & integration
+- Category: Partial
+- Doc says: In alternative embodiments, the appliances serve several colleges, consortia or agencies, each with its own boundary: separate internal VLANs on interface 110, cryptographically separated knowledge partitions and HSM key namespaces, and independent allocation ledgers. The same design also serves non-LLM workloads (scientific models, legal entailment encoders, tabular risk models, vision-language or speech-to-text), with voice or images turned into text or embeddings on premises before retrieval and classification. Claim 39 claims tenants isolated by dedicated network boundaries, separated knowledge and keys (Page 49, Line 3).
+- Code reality: Several institutions can share one Nexus deployment: each is a root node of the organisation tree, buys its own plans and coins (greenai_nexus/apps/api/migrations/072_institution_billing.sql:1-12; 011_node_credit_budgets.sql:30-36), gets its own paid workspaces (023_managed_workspaces.sql:15-21), and its admins can manage only their own branch (database.py:1350-1351). E-moot also has tenants (E-moot/backend/app/modules/tenants/models.py:18). This is separation by rows in one shared database, not the doc's isolation: (1) no network or VLAN per tenant: all tenants share the same containers and Docker networks (greenai_nexus/infra/docker/compose.yml); (2) no encryption keys or HSM per tenant (NF-014); (3) no knowledge partition per tenant: every institution with the legal workspace searches the same legal corpus (NF-003). Non-LLM workloads: the product runs two non-LLM models we host ourselves, the PII encoder and the legal reranker, but as fixed helper services, not as workloads users send through the gateway. Image, audio and video generation go to outside models through OpenRouter, and voice is sent to the outside model rather than turned into text on our side (VI-018). Searched: tenant, consortium, vlan, namespace in greenai_nexus/apps and greenai_nexus/infra.
+- Why it matters: Claim 39 claims isolation by network boundary and keys. What exists is logical separation inside one database, which is a weaker guarantee.
+- Suggested change for doc authors: Describe today's multi-institution model (top units with their own billing and workspaces, admins limited to their branch) as an embodiment, and mark network, key and knowledge separation per tenant as planned.
+- Severity: Medium      - Related: VI-016, NF-014, NF-003, VI-013, VI-018
+
+### VI-030 | Page 35, ¶[0124], Line 3 | 7.11 Figures 3, 5 and 15 against their descriptions
+- Theme: Document defects
+- Category: Document defect
+- Doc says: ¶[0124] says Figure 3 shows, for allocator 253, "the namespace key and the scrubbing of a page prior to its return". ¶[0126] says Figure 5 shows "the ceiling and latency-budget conditions upon which [the refill] path terminates" (Page 36, Line 1). ¶[0109] says the unrestricted branch of Figure 15 lists external models 400a and 400b and on-premises models 258b and 258c, and that step 750 may defer or refuse (Page 31, Lines 6-7).
+- Code reality: Not a code matter. In the PDF text: Figure 3 box 253 is labelled only "KV NAMESPACE", with no scrubbing step; Figure 5 shows a "refill" arrow and "fail closed", with no ceiling or latency-budget label; Figure 15's unrestricted branch shows 400a, 400b and "258c or local compact", with no 258b, and both branches end in "DEFER IF NONE FITS", with no refusal (Figure 3, PDF page 3; Figure 5, PDF page 5; Figure 15, PDF page 15). Checked from the PDF text only, since no images were made; a symbol without a text label would not show. Figures 1, 2, 4 and 12 match ¶[0122]-[0125] and ¶[0107].
+- Why it matters: Minor. The text says the figures show details they do not label, and Claims 47 and 51 rely on those details.
+- Suggested change for doc authors: Add the missing labels to Figures 3, 5 and 15, or trim the descriptions.
+- Severity: Low      - Related: VI-016
+- XR: Page 38, ¶[0136], Line 2 (Figure 15 description again; adds: the "architectural wall" against fallback to external services and the release of staged allocations are not labelled in the drawing; its right branch matches ¶[0136] (400a, 400b, 258c), so the 258b mismatch is with ¶[0109] only) → VI-030
+
+## Batch 8 (pages 36–40)
+
+### VI-031 | Page 39, ¶[0137], Line 2 | 8.1 External services 400 with zero-training retention terms
+- Theme: Routing & egress
+- Category: Partial
+- Doc says: External services 400 are "approved institutional enterprise endpoints (400a frontier tier, 400b economy mid-size tier) configured with zero-training contractual retention terms and reachable exclusively via NIC 120 for affirmatively cleared unrestricted contexts".
+- Code reality: All answers come from one outside gateway, OpenRouter, which passes requests on to many providers (greenai_nexus/apps/api/chat_engine.py:26). A no-retention rule is sent with the call only for included (free) use: every included call carries provider data_collection "deny", which tells OpenRouter to use only providers that do not keep or train on the data, and the call is refused if none is available (greenai_nexus/apps/api/included/privacy.py:28-32; server.py:2413-2427). Included use is off by default (included/config.py:26). Paid (coins) chat, the normal path, sends no such setting: the body gets only max_price in Auto (greenai_nexus/apps/api/auto_call.py:176-181), and no other data_collection, zdr or data-policy setting appears in greenai_nexus/apps/api. A data policy set on the OpenRouter account itself would also apply, but account settings are not in the code (Unverified). The public privacy page promises "Your data is never used for training" (greenai_nexus/apps/web/public/legal/privacy.html:40). Tiers: Auto passes a cost tier to OpenRouter's router (auto_call.py:170), the nearest thing to frontier and economy tiers. "Exclusively via NIC 120 for cleared contexts": there are no interfaces and no clearance, so every context may go out (NF-007, NF-022).
+- Why it matters: The doc presents no-training terms as part of the setup. Today only free included use asks for them on each call; for paid use it depends on an account setting that cannot be seen in the code, while the privacy page promises it to everyone.
+- Suggested change for doc authors: Say how no-retention is enforced (a setting on each call, or an account-wide policy), or soften to "may be configured with". Separately, the team may want to confirm that the OpenRouter account setting covers paid chat.
+- Severity: Medium      - Related: NF-006, NF-007, NF-022, VI-009
+
+### VI-032 | Page 36, ¶[0127], Line 2 | 7.11 Figures 6, 7, 10, 11 and 12 against their descriptions
+- Theme: Document defects
+- Category: Document defect
+- Doc says: ¶[0127] says Figure 6 shows "the compositional branch of step 620" (Page 36, Line 2). ¶[0128] lists "predicted output length" among the step 710 inputs (Page 36, Line 3). ¶[0131] says Figure 10 shows syncing "by policy epoch", buffers 133 and 137 "in disjoint virtual address spaces" and "the barrier-ordered overwrite of a denied passage" (Page 37, Line 2). ¶[0132] says Figure 11 shows "separate operating-system namespaces", the "kernel verification map read by egress guard 125" and the "streaming monotonic early-pinning signal" (Page 37, Line 3). ¶[0133] says Figure 12 shows "the closed-loop reconciliation feed from telemetry reporter 256" (Page 37, Line 4).
+- Code reality: Not a code matter. In the PDF text: Figure 6 has no compositional label at step 620; Figure 7 step 710 lists "tier, tokens, KV footprint, queue", with no output length; Figure 10 has no policy-epoch, address-space or overwrite label; Figure 11 has no namespace, verification-map or early-pinning label (box 252 says only "STAGING ON 200"); Figure 12 has no 256 or reconciliation label (Figures 6, 7, 10, 11 and 12, PDF pages 6, 7, 10, 11 and 12). Checked from the PDF text only, since no images were made; a symbol without a text label would not show. Matches: Figure 8 (P2, P6 and P9 wiped, seven kept), Figure 9, Figure 13 (except tenants, VI-016) and Figure 14 (seven lifelines, messages 1401-1418 in order; the PDF drawing commands draw only 1411, 1412 and 1414 as broken lines, as ¶[0135] says).
+- Why it matters: Minor. The text says the figures show details they do not label.
+- Suggested change for doc authors: Add the missing labels to Figures 6, 7, 10, 11 and 12, or trim the descriptions.
+- Severity: Low      - Related: VI-030, VI-016, NF-023
