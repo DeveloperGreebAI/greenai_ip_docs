@@ -46,6 +46,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium
 - XR: Page 15, ¶[0054], Line 6 (faculty, students, researchers, administrators, institutional leaders) → VI-004
 - XR: Page 39, ¶[0139] to Page 41, ¶[0144] (Examples use roles STUDENT, FACULTY, RESEARCHER and ADMINISTRATOR, departments LAW and CHEMICAL_ENG, group HR_COMPLIANCE and a laboratory identifier; none is built in; an institution could only name organisation-tree nodes this way) → VI-004
+- XR: Page 45, Claims 6 and 7, Lines 10 and 15 (allocation tied to the user's role); Page 46, Claim 8, Line 1 (directory store defining roles of principals; today one fixed account role plus free-text node names) → VI-004
 
 ### VI-005 | Page 3, ¶[0007], Line 4 | 2.2 Institutional requirements
 - Theme: Identity, portal & integration
@@ -70,6 +71,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 9, ¶[0039], Line 11 → VI-006
 - XR: Page 19, ¶[0069], Line 8 (step 420) → VI-006
 - XR: Page 40, ¶[0142], Line 3 (Example 4: two labs share one index with per-lab passage rules. Adds: today two labs can be kept apart only at workspace level, by giving each lab's organisation node its own workspace that searches a different search service (greenai_nexus/apps/api/database.py:1552-1563, :1844-1846); one shared index cannot be split by lab, and the same query gives the same context to everyone in the workspace) → VI-006
+- XR: Page 43, Claim 1, Line 6; Page 43, Claim 2, Line 14; Page 44, Claim 4, Line 16; Page 45, Claim 5, Line 3; Page 46, Claim 8, Line 1 (today access is decided per workspace, not per passage) → VI-006
 
 ### VI-007 | Page 6, ¶[0022], Line 4 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -83,6 +85,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 8, ¶[0036], Line 8 → VI-007
 - XR: Page 20, ¶[0071], Line 3 (step 440) → VI-007
 - XR: Page 24, ¶[0087], Line 3; Page 24, ¶[0088], Line 4 (adds: today the product follows the upper, prompt-only branch of Figure 9: the PII check, when on, sees only the user's sentence, and retrieved text goes to OpenRouter unchecked) → VI-007
+- XR: Page 43, Claim 1, Line 8; Page 45, Claim 5, Line 5 (adds: Claim 5 sets its classification apart from one "of the request alone"; today the only content check is of the user's request, and only when PII_GUARD is switched on, greenai_nexus/apps/api/model_router/config/flags.py:39-43) → VI-007
 
 ### VI-008 | Page 9, Table 2, Line 6 | 5.1 Table 2, row "Pipeline ordering"
 - Theme: Classification & PII
@@ -100,6 +103,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 26, ¶[0091], Line 3 (adds: a classifier placed before retrieval cannot see the combination; that is where the PII check runs today, greenai_nexus/apps/api/server.py:2170-2179, before retrieval at :2266-2324) → VI-008
 - XR: Page 35, ¶[0125], Line 4 (Figure 4 steps 410-470 restated; the text matches the drawing, step 460 in broken outline) → VI-008
 - XR: Page 37, ¶[0135], Line 6 and Page 38, Line 1 (Figure 14, messages 1401-1418, restates steps 410-470; the drawing matches the text: seven lifelines, all 18 messages in order, and only 1411, 1412 and 1414 drawn as broken lines) → VI-008
+- XR: Page 43, Claim 1, Lines 6-10 and Page 45, Claim 5, Lines 3-6 (order: retrieve, check each passage, exclude, assemble, classify, then select. Today the PII check runs before retrieval, greenai_nexus/apps/api/server.py:2170-2179 and :2266-2324, and there is no per-passage check and no classification after assembly) → VI-008
 
 ### VI-009 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -113,6 +117,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 9, Table 2, row "Sovereignty enforcement mechanism", Line 7 → VI-009
 - XR: Page 20, ¶[0072], Line 4 (step 450) → VI-009
 - XR: Page 24, ¶[0088], Line 4 (restricted case dispatched on interface 110 only) → VI-009
+- XR: Page 43, Claim 1, Line 10; Page 44, Claim 2, Line 1; Page 45, Claim 5, Line 6 (sending on interface 120 inhibited; the only related control is the "sovereign" software setting, which still sends to OpenRouter) → VI-009
 
 ### VI-010 | Page 6, ¶[0024], Line 6 | 3 Objects of the invention
 - Theme: Admission control & budgets
@@ -130,6 +135,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 20, ¶[0073], Line 5 and Page 20, ¶[0074], Line 6 (adds: option (iii) now includes refusing, which is what the code does today: 402 or 409, greenai_nexus/apps/api/server.py:2468-2477. Reconciling from appliance telemetry corresponds to settling the hold against the cost OpenRouter reports, server.py:541-553) → VI-010
 - XR: Page 31, ¶[0108], Line 3 (atomic compare and reserve: matches for coins; the wallet row is locked before the check and the hold is written in the same transaction, greenai_nexus/apps/api/billing/wallet.py:67-71, :375-413; included use locks wallet, meter, budget and reservation in a fixed order, included/gate.py:6-12); Page 31, ¶[0109], Lines 4-6 and Figure 15 (adds: (a) the step-down to a cheaper option exists only in Auto mode, and Auto needs ROUTER_ENABLED, which is off by default; with it off, Auto is refused (greenai_nexus/apps/api/server.py:1937-1940; model_router/config/flags.py:19-21; greenai_nexus/.env.example:85); whether it is on in the live deployment is not visible (Unverified); (b) correction to the text above: a manually chosen model is no longer simply refused; when coins are short the same model answers in a shorter form with less thinking, and is refused only below a minimum length (billing/estimate.py:476-491); (c) the user is told "Auto used a lighter option to fit your coins" (greenai_nexus/apps/web/public/app.js:1151-1159); (d) the step-down list is not filtered by any classification and has no on-premises models, since there is one venue (NF-006, NF-008)); Page 32, ¶[0111], Line 2 (output-token ceiling; see VI-027); Page 32, ¶[0113], Line 4 (step 760: the hold is released and the real cost charged, wallet.py:427-510, to the user's wallet only, not to all tiers; NF-024) → VI-010
 - XR: Page 39, ¶[0139], Line 5 (Example 1: estimate 0.8 units against the 5.0 units left for the student's role and person, then reserve 0.8; matches for coins, but against one user's wallet with no role level, NF-024); Page 40, ¶[0141], Line 2 (Example 3; see the NF-009 XR) → VI-010
+- XR: Page 45, Claim 6, Lines 11-13 (atomic reserve: matches for coins, the wallet row is locked first, greenai_nexus/apps/api/billing/wallet.py:67-71, :375-413; reconcile with consumption measured by controller 250: the hold is settled against the cost OpenRouter reports, server.py:541-553, not against accelerator use; substitute: only in Auto, which needs ROUTER_ENABLED, off by default; defer: none); Page 45, Claim 7, Line 15 (dispatch, substitute or defer: no deferral, a request is sent or refused, server.py:2468-2477) → VI-010
 
 ### VI-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -142,6 +148,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 20, ¶[0072], Line 4 (fail closed on low confidence or fault) → VI-011
 - XR: Page 22, ¶[0082], Line 13 (entitlement deny-by-default, fail-closed); Page 25, ¶[0089], Line 2 (gate 146 returns restricted on timeout or fault) → VI-011
 - XR: Page 26, Table 5, row "RESTRICTED_FAIL_CLOSED", Line 11 (a classifier timeout, low confidence, corrupted metadata or unknown encoding gives a restricted class; today, when the PII service fails, the original text is sent by default) → VI-011
+- XR: Page 41, ¶[0147], Line 4 (Example 9: low confidence or a fault resolves toward confinement, never toward egress on NIC 120. Adds: the defaults are still off and open: PII_GUARD=off and PII_FAIL_MODE=open (greenai_nexus/apps/api/model_router/config/flags.py:39-50; greenai_nexus/.env.example:114, :117). The Docker compose file does not set them; it reads the server's own .env file (greenai_nexus/infra/docker/compose.yml:44, :61, :106, :132), which was not opened, so the live values are Unverified. With enforce and closed, a fault refuses the chat with 503 (greenai_nexus/apps/api/model_router/privacy/protect.py:196-200; server.py:2171-2175); it does not run the request on premises. Low confidence cannot be detected, as the model gives no confidence score (NF-021)) → VI-011
 
 ### VI-012 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -154,6 +161,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 11, ¶[0046], Line 5 and Page 12, Line 1 (adds: targets of under 20 ms per candidate on a 25–50 shortlist, under 5 ms per directory lookup, and under 50 ms to classify about 4,000 tokens. Nothing measures these. The PII service times each call, PII_Guardrail/app/main.py:243-253, and has a load test with four short prompts and no stored results, PII_Guardrail/scripts/load_test.py:15-20, :72. Searched latency, p95, benchmark, perf_counter, elapsed in all four repos) → VI-012
 - XR: Page 23, ¶[0084], Line 3 (repeats under 5 ms per lookup and under 20 ms per candidate); Page 24, ¶[0089], Line 6 (repeats 4,000 tokens in under 50 ms) → VI-012
 - XR: Page 39, ¶[0139], Line 5 (Example 1: classifier under 50 ms on a 4,000-token context; no such classifier exists, so this cannot be measured) → VI-012
+- XR: Page 42, Table 7, rows "Passage-level entitlement evaluation latency", "Assembled-context classification latency" and "Combined added latency", Lines 4-6 (under 20 ms per candidate, under 50 ms for about 4,000 tokens, tens of milliseconds in all; not measured; see VI-033) → VI-012
 
 ## Batch 3 (pages 11–15)
 
@@ -166,6 +174,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe the organisation tree, with its inherited node-level permissions, as the directory store that exists today; mark attribute rules, per-passage rights and identity-provider sync as planned.
 - Severity: Medium      - Related: NF-011, NF-003, VI-004, VI-006
 - XR: Page 19, ¶[0069], Line 8 (evaluator 134 checks the principal's roles and attributes in directory store 300 or cache 136) → VI-013
+- XR: Page 44, Claim 4, Line 15; Page 46, Claim 8, Line 1 (directory store 300 with roles and access lists or attribute rules per passage; today the organisation tree decides access per workspace only); Page 42, Table 7, Line 4 (in-memory indexed directory store 300 and epoch-synchronised cache 136; neither exists) → VI-013
 
 ### VI-014 | Page 14, Table 3, Line 24 | Master reference numeral index (Table 3), rows "160 | Pre-dispatch admission controller | 700" and "200 | On-premises inference appliance | 710–760"
 - Theme: Document defects
@@ -246,6 +255,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The assembly step is real and can be described as it is. The doc's version adds entitlement and token rules that the code does not have.
 - Suggested change for doc authors: Describe today's assembly as it is; keep entitlement and token budgeting as planned.
 - Severity: Medium      - Related: NF-020, NF-003, VI-008
+- XR: Page 43, Claim 1, Line 7 (steps 430/550); Page 43, Claim 2, Line 15 (context assembler 135); Page 45, Claim 5, Line 4 (assembly exists, without the entitlement step before it) → VI-021
 
 ### VI-022 | Page 21, ¶[0076], Line 3 | 7.5 Retrieval, query embedding generator 131
 - Theme: Routing & egress
@@ -265,6 +275,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe the PII Guardrail as a personal-data tagger; mark the sensitivity-class encoder as planned.
 - Severity: Medium      - Related: NF-005, NF-021, VI-007, VI-012
 - XR: Figure 11 (PDF page 11), box 142 → VI-023
+- XR: Page 42, Table 7, row "Assembled-context classification latency", Line 5 (adds: Table 7 calls encoder 142 "quantised". No quantisation step was found for the PII model (searched quant, int8 in PII_Guardrail: none), and its ONNX file is noted as about 230 MB (PII_Guardrail/Dockerfile:12), which matches full 32-bit weights for 58M parameters) → VI-023
 
 ## Batch 6 (pages 26–30)
 
@@ -288,6 +299,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium      - Related: NF-009, VI-010, NF-008
 - XR: Figure 7 (PDF page 7), step 710 "Estimate accelerator occupancy: tier, tokens, KV footprint, queue" → VI-025
 - XR: Page 32, ¶[0113], Line 4 (adds: the gap between actual and estimated use is fed back into a rolling calibration model. Not found: the estimate uses the current price list and fixed answer caps, and settling does not change later estimates. Searched calibrat, residual, ewma, rolling in greenai_nexus/apps/api/billing and included; the only "calibrated" code scores model quality for the router, model_router/selection/scoring.py:7) → VI-025
+- XR: Page 45, Claim 6, Line 9 (expected occupancy from compute tier, context token length, predicted output length, key-value cache footprint and queue depth; today: price per token times estimated input and maximum output tokens, greenai_nexus/apps/api/billing/estimate.py:411-459, with no footprint or queue term) → VI-025
 
 ## Batch 7 (pages 31–35)
 
@@ -359,3 +371,16 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: Minor. The text says the figures show details they do not label.
 - Suggested change for doc authors: Add the missing labels to Figures 6, 7, 10, 11 and 12, or trim the descriptions.
 - Severity: Low      - Related: VI-030, VI-016, NF-023
+
+## Batch 9 (pages 41–45)
+
+XR lines were added under VI-004, VI-006, VI-007, VI-008, VI-009, VI-010, VI-011, VI-012, VI-013, VI-021, VI-023, VI-025.
+
+### VI-033 | Page 42, ¶[0148], Table 7, Line 3 | 8.3 Table 7, illustrative performance and verification characteristics
+- Theme: Routing & egress
+- Category: Unverified
+- Doc says: Table 7 (Lines 4-10) gives seven "illustrative operational targets": entitlement under 20 ms per candidate; classification under 50 ms for about 4,000 tokens; combined added latency of tens of milliseconds; no non-entitled passage ever included; no transmission of a restricted context on NIC 120; no silent overspend, with deterministic substitution or deferral; and independent proof after the fact that no restricted context crossed NIC 120. ¶[0148] says they are "derived from the architectural design" and may vary.
+- Code reality: No measurement or test backs six of the seven rows, and five describe parts that are not built. Row by row: (1) entitlement time: there is no per-passage check to time (NF-003). (2) classification time: there is no context classifier (NF-005); the PII service times each call (PII_Guardrail/app/main.py:243-253) and has a load test with four short prompts and no stored results (PII_Guardrail/scripts/load_test.py:15-20, :72). (3) combined time: cannot be measured (VI-012). (4) passage isolation: no test of passage-level denial (searched passage and entitle in test names in greenai_nexus/tests and greenai_legal/tests: none). (5) no sending on NIC 120: no test (searched egress and clearance as whole words in greenai_nexus/tests, greenai_legal/tests and PII_Guardrail/tests: none) and no such interface (NF-007). (6) no silent overspend: partly backed, in money. A load test of included (free) use, run against a fake OpenRouter, is recorded as passing: 14,337 admissions, budget used plus reserved never above the budget, p95 time to first byte 41 ms (script greenai_nexus/tests/load/included-admissions.js:1-5, :33; result in the team's run log greenai_nexus/.claude/plane/included-usage/STATUS.md:806, a log, not code). Billing tests check that a paid answer costing more than its hold is taken from free coins and the rest logged as a loss (greenai_nexus/tests/test_bill1_real_db.py:258), and a nightly job lists coin imbalances (greenai_nexus/apps/api/billing/worker/jobs.py:281, :304). So overspend is recorded, not silent, but it can pass the hold (VI-027); there is no deferral (NF-009) and no appliance telemetry 256 or HSM (NF-008, NF-014). (7) proof after the fact: no hash chain, signature or non-transmission attestation (NF-013, NF-010). Searched latency, elapsed, perf_counter, p50, p95, benchmark in greenai_nexus/tests, greenai_legal/tests, PII_Guardrail/tests and PII_Guardrail/scripts; the only other timing is a scan rate in a legal duplicate check (greenai_legal/tests/integration/qdrant_duplicate_audit.py:132, :199).
+- Why it matters: The table reads like measured results. Most rows are targets for parts that are not built yet, and only the budget row has any test behind it.
+- Suggested change for doc authors: Label the table clearly as design targets, not measurements, or drop the rows for parts not yet built. Once they are built, add measured figures with the test setup.
+- Severity: Medium      - Related: VI-012, NF-016, NF-003, NF-005, NF-007, NF-009, NF-013, VI-027

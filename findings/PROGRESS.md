@@ -3,7 +3,7 @@
 Rules and per-batch steps: `.claude/plans/00_master_plan.md` (the batch steps are in plans 01, 02 and 03).
 Never redo a batch marked **Done**. Update this file at the end of every batch.
 
-**Next IDs:** NF-028 · VI-033
+**Next IDs:** NF-028 · VI-034
 
 | Batch | Pages | ¶ / claims | Status | NF added | VI added | Date |
 |---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 | 6 | 26–30 | ¶91–106, Table 5 | Done | 2 | 2 | 19 Dec 2026 |
 | 7 | 31–35 | ¶107–126, Table 6 | Done | 2 | 5 | 19 Dec 2026 |
 | 8 | 36–40 | ¶127–144 | Done | 2 | 2 | 19 Dec 2026 |
-| 9 | 41–45 | ¶145–148, Table 7, Claims 1–8 | Not started | | | |
+| 9 | 41–45 | ¶145–148, Table 7, Claims 1–8 | Done | 0 | 1 | 19 Dec 2026 |
 | 10 | 46–50 | Claims 9–52 | Not started | | | |
 | 11 | 51–52 | Claim 53, Abstract, consolidation | Not started | | | |
 
@@ -103,12 +103,23 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
 - For Batch 9 (¶145–148, Table 7, Claims 1–8): Example 7 maps to the compositional class (NF-005, NF-022), Example 8 (OCR, no metadata) to NF-012/NF-019, Example 9 (fail-closed) to VI-011/NF-021. Table 7 metrics: compare with VI-012 (latency, Unverified).
 
+**Batch 9 (19 Dec 2026):**
+- Covered ¶[0145] (Page 41, Line 2) to Claim 8 (Page 46, Line 1). Page 41, Line 1 ends Example 6 (done in Batch 8). Batch 10 starts at Claim 9 (Page 46, Line 2).
+- New: VI-033 Table 7 metrics (Unverified, Medium): no test or measurement for six of seven rows; only "no silent overspend" has evidence, in money: the included-use load test L4 recorded as passing (greenai_nexus/tests/load/included-admissions.js; result in greenai_nexus/.claude/plane/included-usage/STATUS.md:806, a log, not code), the overrun-as-loss billing test (greenai_nexus/tests/test_bill1_real_db.py:258) and the nightly coin check (billing/worker/jobs.py:281). No new NF: every feature on these pages was already filed.
+- XR lines added under NF-001, 003, 004, 005, 006, 007, 008, 009, 010, 012, 013, 014, 019, 021, 022, 024 and VI-004, 006, 007, 008, 009, 010, 011, 012, 013, 021, 023, 025.
+- Claims 1-6, element by element: no independent claim describes today's product. Claims 1, 2, 4, 5 need per-passage entitlement (NF-003) and assembled-context classification (NF-005); Claims 1-4 and 6 need the appliances or accelerators (NF-001, NF-007, NF-008); Claim 3 needs the HSM (NF-014); Claim 6 says the allocation is "in units of capacity of the inference accelerators", so the coin hold (VI-010) falls outside it even if the description is reworded (noted in the NF-009 XR). Implemented elements: an external model service reachable (OpenRouter), context assembly without entitlement (VI-021), atomic coin reserve and settle (VI-010).
+- Claim step numerals in Claims 1 and 7 (420/510, 520, 530, 430/550, 440/620, 450/630, 640, 650, 460/710, 720-750) match Figures 4-7 (text check).
+- Example 9: PII_GUARD=off and PII_FAIL_MODE=open by default (flags.py:39-50; .env.example:114, :117); compose.yml does not set them, it reads the server .env (not opened), so live values are Unverified. Noted in the VI-011 XR.
+- Table 7 says encoder 142 is "quantised"; the PII model file is about 230 MB for 58M parameters, matching full 32-bit weights (PII_Guardrail/Dockerfile:12); noted in the VI-023 XR.
+- Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
+- For Batch 10: most claims 9-52 already have anchors (see the plan 03 table). Claim 15 hardware → NF-007; Claim 44 queue → NF-009 XR (already cites Page 49, Line 8); Claim 51 → NF-015; Claim 52 → VI-027; Claim 42 → NF-024.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797665147-847d` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797665149-88cf` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797667395-1a2c` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797667399-d44b` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 
