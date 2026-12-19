@@ -59,6 +59,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Reword to "a single portal, which may carry the institution's brand", or mark per-institution branding as planned.
 - Severity: Low      - Related: NF-002
 - XR: Page 49, Claim 38, Line 2 (institution-branded portal 500) → VI-005
+- Team decision (19 Dec 2026): Keep in the document – under development. The portal exists; each institution's own name and logo is being added (NF-002).
 
 ## Batch 2 (pages 6–10)
 
@@ -208,6 +209,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Renumber one of the two sets, then update the text, Figures 7 and 13, Table 3 and the claims.
 - Severity: Low
 - XR: Page 14, Table 3, Line 28 → VI-014
+- Team decision (19 Dec 2026): Change the document. After NF-012, the knowledge sources 710–740 and the ingestion pipeline 750 are rewritten (our team loads each institution's documents). Give whatever stays of them numbers that do not clash with the method steps 710–760 of Figure 7, then update the text, Figures 7 and 13, Table 3 and the claims.
 
 ### VI-015 | Page 14, ¶[0050], Line 5 | Master reference numeral index (Table 3)
 - Theme: Document defects
@@ -217,6 +219,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: Minor. The table says "principal" numerals, so leaving some out may be on purpose, but the claims use these numerals.
 - Suggested change for doc authors: Add 110a–110b, 120a–120b, 132a–132c and 212 to Table 3.
 - Severity: Low      - Related: VI-014
+- Team decision (19 Dec 2026): Change the document. Add 110a–110b and 120a–120b (bonded network cards), 132a–132c (meaning-based index, keyword index and their combiner) and 212 (accelerator fabric) to Table 3. These features stay in the document: the cards and the fabric in the on-premises version (NF-001, NF-007), the indexes with meaning-based search (NF-017).
 
 ### VI-016 | Page 14, ¶[0049], Line 1 | 6 Brief description of the drawings; Figure 13 (PDF page 13)
 - Theme: Document defects
@@ -228,6 +231,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Low
 - XR: Page 34, ¶[0120], Line 3 (multi-tenant deployments with per-tenant boundaries; Figure 13 still shows none; see VI-029) → VI-016
 - XR: Page 37, ¶[0134], Line 5 (Figure 13 description again says "multi-tenant institutional units"; the drawing still shows none) → VI-016
+- Team decision (19 Dec 2026): Change the document. Several institutions do share one hosted system, each with its own node, plans, coins and workspaces (VI-029), so draw those boundaries in Figure 13 instead of removing them from the text. Redraw the figure's document intake too: our team loads each institution's documents (NF-012).
 
 ## Batch 4 (pages 16–20)
 
@@ -260,6 +264,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: Minor. A reader meets the hot-swap manager before it is introduced, and the bullet list ends up inside ¶[0065] by numbering. A claim reader citing "¶[0064]" for the three modules will not find them there.
 - Suggested change for doc authors: Move ¶[0065] after the three bullets (or after the bullet for 252), so the list follows ¶[0064] directly.
 - Severity: Low
+- Team decision (19 Dec 2026): Change the document. Move ¶[0065] after the three bullets (or after the bullet for 252), so the list follows ¶[0064] directly. The content of ¶[0065] is softened by NF-015.
 
 ## Batch 5 (pages 21–25)
 
@@ -395,6 +400,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Low      - Related: VI-016
 - XR: Page 38, ¶[0136], Line 2 (Figure 15 description again; adds: the "architectural wall" against fallback to external services and the release of staged allocations are not labelled in the drawing; its right branch matches ¶[0136] (400a, 400b, 258c), so the 258b mismatch is with ¶[0109] only) → VI-030
 - XR: Page 50, Claim 47, Line 3 (Figure 5 does not label the refill ceiling or time budget); Page 50, Claim 51, Line 7 (Figure 3 shows no page scrubbing) → VI-030
+- Team decision (19 Dec 2026): Change the document. Fix these together with the earlier decisions, which remove most of the missing details: page scrubbing in Figure 3 becomes "may" (NF-015); the refill path of Figure 5 goes, because there is no per-passage check to refill after (NF-018); in Figure 15 the role allocations and deferral go, because budgets are GreenAI coins with no waiting queue (NF-009). Then make each figure and its description match, including 258b in ¶[0109].
 
 ## Batch 8 (pages 36–40)
 
@@ -416,6 +422,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: Minor. The text says the figures show details they do not label.
 - Suggested change for doc authors: Add the missing labels to Figures 6, 7, 10, 11 and 12, or trim the descriptions.
 - Severity: Low      - Related: VI-030, VI-016, NF-023
+- Team decision (19 Dec 2026): Change the document. Fix these together with the earlier decisions: the classification steps of Figures 6 and 11 go (NF-005, NF-023), while routing by sovereign mode and, for the on-premises version, the egress guard stay (NF-006, NF-007); Figure 7's inputs become the coin estimate from the model's price, the input tokens and the maximum answer length (VI-025), without memory footprint or queue; the policy epoch, separate buffers and overwrite in Figure 10 go (NF-003, NF-004); Figure 12's four-level ledger goes (NF-024) and should show the coin hold settled after each call instead (VI-010). Then make each figure and its description match.
 
 ## Batch 9 (pages 41–45)
 
@@ -444,6 +451,7 @@ Claims 9-52 (Claim 52 sits on Page 51, Line 1). XR lines were added under VI-004
 - Suggested change for doc authors: In Claim 11, depend on claim 9 only, or write "a shortlist buffer (133)". In Claim 22, write "a network interface (230)". Ask the patent agent to check every back-reference in all 53 claims.
 - Severity: Low      - Related: VI-014, VI-015
 - XR: Page 47, Claim 22, Line 6 → VI-034
+- Team decision (19 Dec 2026): Change the document. Claim 11 is about checking each passage's access in the shortlist buffer, which is not in our product (NF-003, NF-004), so it is likely to be removed. Claim 22 stays with the on-premises version: write "a network interface (230)" instead of "the network interface (230)". The patent agent should check the back-references in all claims.
 
 ## Batch 11 (pages 51–52)
 
@@ -522,3 +530,9 @@ Medium, part 1 decided: VI-020 (Keep in the document – under development); VI-
 ## Team decisions: Medium, part 2 (19 December 2026)
 
 Each entry was checked again against the specification text and the code before its decision was written. Medium, part 2 decided: VI-031 (Keep in the document – under development); VI-011, VI-017, VI-022 (Change the document). VI-011 relies on the team's statement that production runs with masking on and fail-closed; the production settings are not in the code. All Medium entries are now decided; the Low entries are not decided yet.
+
+## Team decisions: Low (19 December 2026)
+
+Each Low entry was checked again (VI-005 against the code; the others against the specification text, since they are document matters). Decided: VI-005 (Keep in the document – under development); VI-014, VI-015, VI-016, VI-019, VI-030, VI-032, VI-034 (Change the document; most of the figure and claim fixes follow from the earlier decisions).
+
+Left to the patent firm, not part of this review: VI-001 (blanks in the form), VI-002 (prior-art citations) and VI-003 (product name). This review checks whether features are covered and described correctly; these three get no team decision.

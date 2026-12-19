@@ -31,6 +31,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Suggested change for doc authors: Reword to "a single portal, which may carry the institution's brand", or mark per-institution branding as planned.
 - Severity: Low      - Related: VI-005
 - XR: Page 49, Claim 38, Line 2 (an institution-branded portal 500 with teaching, research and administrative workflows across model families, all requests passing through gateway 100. Adds: every portal request does pass through the Nexus server before it reaches the outside model, which matches in software; the branding and the hardware gateway do not, NF-001, VI-005, VI-028) → NF-002
+- Team decision (19 Dec 2026): Under development. Each institution will be able to show its own name and logo on the portal (sign-in page, chat and administration), set on its top-level node. Today every page shows the GreenAI Nexus brand; only workspaces and workspace groups can have their own logo. Authors: keep "institution-branded portal". (greenai_nexus/apps/web/public/admin.html:6; auth/login.html:20-24; migrations/023_managed_workspaces.sql:8, 041_group_default_workspaces.sql:3)
 
 ## Batch 2 (pages 6–10)
 
@@ -553,3 +554,7 @@ The High decision lines above were renamed to these labels. Medium, part 1 decid
 ## Team decisions: Medium, part 2 (19 December 2026)
 
 Each entry was checked again against the specification text and the code before its decision was written. Medium, part 2 decided: NF-010, NF-011, NF-013, NF-015, NF-016, NF-020, NF-025 (Under development); NF-012 (Not in our product as described: a custom workspace is loaded by our team, like the legal workspace). All Medium entries are now decided; the Low entry (NF-002) is not decided yet.
+
+## Team decisions: Low (19 December 2026)
+
+NF-002 was checked again against the code (no institution branding; only workspaces and workspace groups have a logo) and decided: Under development. Every NF entry now has a team decision.

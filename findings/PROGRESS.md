@@ -158,12 +158,20 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Now decided: NF 26 of 27 (all High and Medium); VI 23 of 34 (all High and Medium).
 - Next: Low entries (NF-002; 11 VI). Then the "Missing from document" code sweep (now also: personal accounts and their privacy rules, VI-017).
 
+**Low (19 Dec 2026, at the user's request):**
+- Re-checked: NF-002 and VI-005 against the code (no institution branding; only workspaces and workspace groups have a logo); the other ten against `.claude/extract/spec_pages.md` (placeholders, no product name, 710 used twice, six numerals missing from Table 3, ¶[0065] order, Claims 11 and 22 back-references).
+- Scope agreed with the user: this review checks whether features are covered and described correctly. VI-001 (blanks in the form), VI-002 (prior-art citations) and VI-003 (product name) get no team decision; a "Left to the patent firm, not part of this review" line names them in the findings file, the VI artifact and the VI tab's Decision summary.
+- Decided: NF-002 Under development (institution name and logo on the portal, user agreed to build); VI-005 Keep in the document – under development; VI-014, VI-015, VI-016, VI-019, VI-030, VI-032, VI-034 Change the document (most figure and claim fixes follow from the earlier decisions).
+- Now decided: NF 27 of 27; VI 31 of 34 (the other 3 left to the patent firm). Verified by re-reading the doc.
+- User's question answered: the document does not describe the Auto router (task-based model choice). Its only model switching is budget-driven "substitution", and Table 1 (Page 5, Line 10) lists "Complexity-based routing to smaller models" as prior art (ComplianceGate). Auto is first on the "Missing from document" list.
+- Next: the "Missing from document" sweep, one feature at a time, each checked in code before filing: Auto router, free use with weekly and 5-hour limits, GreenAI coins (hold and settle), personal accounts and their privacy, custom workspaces, personal-data masking, the sub-admin organisation tree, E-moot single sign-on. The VI category "Missing from document" must be added to master plan section 5 first.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797688059-6268` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797688062-2bee` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797690512-4d4a` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797690517-5acd` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 
