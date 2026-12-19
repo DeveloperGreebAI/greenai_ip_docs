@@ -3,7 +3,9 @@
 Rules and per-batch steps: `.claude/plans/00_master_plan.md` (the batch steps are in plans 01, 02 and 03).
 Never redo a batch marked **Done**. Update this file at the end of every batch.
 
-**Next IDs:** NF-028 · VI-034
+**Verification complete (19 Dec 2026).** All 11 batches are Done.
+
+**Next IDs:** NF-028 · VI-035 (none used in Batch 11)
 
 | Batch | Pages | ¶ / claims | Status | NF added | VI added | Date |
 |---|---|---|---|---|---|---|
@@ -17,8 +19,8 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 | 7 | 31–35 | ¶107–126, Table 6 | Done | 2 | 5 | 19 Dec 2026 |
 | 8 | 36–40 | ¶127–144 | Done | 2 | 2 | 19 Dec 2026 |
 | 9 | 41–45 | ¶145–148, Table 7, Claims 1–8 | Done | 0 | 1 | 19 Dec 2026 |
-| 10 | 46–50 | Claims 9–52 | Not started | | | |
-| 11 | 51–52 | Claim 53, Abstract, consolidation | Not started | | | |
+| 10 | 46–50 | Claims 9–52 | Done | 0 | 1 | 19 Dec 2026 |
+| 11 | 51–52 | Claim 53, Abstract, consolidation | Done | 0 | 0 | 19 Dec 2026 |
 
 ## Notes carried forward
 
@@ -119,12 +121,28 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Changed: master plan section 1; NF-001 (main text: two hosting providers, user messages travel Hostinger to E2E for masking when the PII check is on; GPU line; Why it matters); NF-014 XR (the PII link is HTTPS with a pinnable certificate, PII_Guardrail/deploy/nginx-pii-guardrail-ip.conf:1, :10-14, greenai_nexus/.env.example:122; the legal link stays Unverified); NF-026 (PII on the same E2E server, CPU only; suggestion); VI-023 item (3). Same changes in both artifacts and the Google Doc (no comments on it, checked first; seven lines replaced in place).
 - Checked and left as they are (still correct): NF-001 XR for Page 24, NF-007, NF-008, NF-012, NF-021, VI-013, VI-020, VI-022.
 
+**Batch 10 (19 Dec 2026):**
+- Covered Claims 9-52: Page 46, Line 2 to Page 50, Line 7, plus Claim 52 on Page 51, Line 1 (page 51 also holds Claim 53, left for Batch 11). Every claim 9-52 is mapped by at least one XR line (checked with a script).
+- New: VI-034 (Document defect, Low): Claim 11 ("claim 1 or claim 9") refers to "the shortlist buffer (133)" and Claim 22 (claim 1) to "the network interface (230)", neither introduced in Claim 1. All other dependent claims name a parent of the right type; other back-references were spot-checked only. No new NF: every claim-only detail is a sub-part of a feature already filed (for example "wholly in volatile memory", Claim 22, under NF-008; the clearance record's expiry, data limit and payload digest, Claim 49, already in ¶[0098], under NF-007).
+- XR lines added under NF-001 to NF-019 (all except NF-020), NF-021 to NF-025, and VI-004, 005, 006, 007, 009, 010, 011, 012, 013, 018, 023, 024, 025, 026, 027, 028, 029, 030, 034.
+- New code facts: the legal search container uses host networking and listens only on 127.0.0.1 (greenai_legal/retrieval_api/compose.yaml:9, :13), noted under NF-007 for Claim 27; its compose comment says an HTTPS gateway on the host is the entry point (:10-12), but no such config is in the repo, so the legal link's TLS stays Unverified (NF-014 XR). No entitlement cache, memory locking, load balancing, priority queue or deferral found; the only billing queue is the email outbox (billing/deals.py:90). No voice recording or speech-to-text; uploaded audio goes to the outside model (server.py:283, :346), VI-018 XR. Exam/rubric/grant appear only in E-moot's memorial rubric for human judges (E-moot/backend/app/constants/memorial_scoring.py:1-8).
+- For Batch 11: Claim 53 (Page 51, Line 2) → NF-008 XR already cites it (Page 32 XR); abstract on Page 52; signature placeholders → VI-001 already lists them (Page 52 XR). Then the consolidation in plan 03.
+
+**Batch 11 (19 Dec 2026), the last batch:**
+- Covered Page 51, Line 2 (Claim 53) and all of Page 52 (abstract, signature block). Claim 52 (Page 51, Line 1) was done in Batch 10.
+- No new NF or VI. XR lines added under NF-001, 003, 005, 006, 007, 008, 009, 014 and VI-006, 007, 008, 009, 010.
+- Claim 53 (thermal or power-driven step-down): checked again; nothing reads temperature or power in any repo (the only "throttl" hits are email and login limits). The only model step-down is the coin-based Auto mode (ROUTER_ENABLED off by default, greenai_nexus/apps/api/model_router/config/flags.py:21); the legal reranker's batch size is fixed at start-up (greenai_legal/reranker_service.py:19). Details in the NF-009 XR.
+- Abstract: 133 words in the body, 144 with the title (counted on the extracted text, numerals counted as words). Every element is in the body, its numerals match Table 3, and it leaves out admission control (not a defect). The signature placeholders were already in VI-001.
+- Consolidation added at the end of both findings files: no duplicates (NF+VI pairs are on purpose; close pairs listed and kept); all 53 claims mapped (script); all 8 themes considered (no VI under Audit or Hardware, no NF under Document defects); all 15 figures compared (text only, no PNGs); totals; three-sentence summary for the manager.
+- Artifacts: a summary band was added at the top of both (summary, coverage line, findings per theme); the counter now reads "findings in total". No entry is marked "Merged into".
+- Google Doc: only the XR lines and "Progress: 11 of 11" were added. The summary is not a defect, so it was given to the user to decide whether to paste it.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797667942-ff77` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797667946-375d` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797671184-f4b0` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797671187-057d` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 
