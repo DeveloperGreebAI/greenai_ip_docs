@@ -111,15 +111,20 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Claim step numerals in Claims 1 and 7 (420/510, 520, 530, 430/550, 440/620, 450/630, 640, 650, 460/710, 720-750) match Figures 4-7 (text check).
 - Example 9: PII_GUARD=off and PII_FAIL_MODE=open by default (flags.py:39-50; .env.example:114, :117); compose.yml does not set them, it reads the server .env (not opened), so live values are Unverified. Noted in the VI-011 XR.
 - Table 7 says encoder 142 is "quantised"; the PII model file is about 230 MB for 58M parameters, matching full 32-bit weights (PII_Guardrail/Dockerfile:12); noted in the VI-023 XR.
-- Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
+- Resolved after Batch 9 (see the hosting note below): PII_Guardrail runs on the E2E GPU server.
 - For Batch 10: most claims 9-52 already have anchors (see the plan 03 table). Claim 15 hardware → NF-007; Claim 44 queue → NF-009 XR (already cites Page 49, Line 8); Claim 51 → NF-015; Claim 52 → VI-027; Claim 42 → NF-024.
+
+**Hosting correction after Batch 9 (19 Dec 2026, at the user's request):**
+- The user confirmed PII_Guardrail runs on the rented E2E cloud GPU server (with greenai_legal), not on Hostinger. Hostinger runs greenai_nexus and E-moot. The code agrees: the PII Caddyfile mentions "an E2E load balancer" (PII_Guardrail/deploy/Caddyfile:3). The model there uses only the CPU.
+- Changed: master plan section 1; NF-001 (main text: two hosting providers, user messages travel Hostinger to E2E for masking when the PII check is on; GPU line; Why it matters); NF-014 XR (the PII link is HTTPS with a pinnable certificate, PII_Guardrail/deploy/nginx-pii-guardrail-ip.conf:1, :10-14, greenai_nexus/.env.example:122; the legal link stays Unverified); NF-026 (PII on the same E2E server, CPU only; suggestion); VI-023 item (3). Same changes in both artifacts and the Google Doc (no comments on it, checked first; seven lines replaced in place).
+- Checked and left as they are (still correct): NF-001 XR for Page 24, NF-007, NF-008, NF-012, NF-021, VI-013, VI-020, VI-022.
 
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797667395-1a2c` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797667399-d44b` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797667942-ff77` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797667946-375d` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

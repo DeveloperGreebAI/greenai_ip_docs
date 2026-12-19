@@ -37,7 +37,7 @@ Owner of findings: the reviewer (the user). Readers: the user's manager, then th
 - Use `.env.example` instead. Never quote secrets.
 
 **Deployment facts (stated by the team, 18 Dec 2026; not visible in the code):**
-- Hosted on rented servers, not on the institution's premises: Hostinger runs `greenai_nexus`, `PII_Guardrail` and `E-moot`; E2E cloud runs `greenai_legal` (the RAG service, with its GPU reranker).
+- Hosted on rented servers, not on the institution's premises: Hostinger runs `greenai_nexus` and `E-moot`; a rented E2E cloud GPU server runs `greenai_legal` (the RAG service, with its GPU reranker) and `PII_Guardrail` (which uses only the CPU there; confirmed by the user, 19 Dec 2026).
 - The `db_host` network in `greenai_nexus/infra/docker/compose.yml` was for local testing only and has been removed.
 - Cite these as "stated by the team", never as code evidence.
 
