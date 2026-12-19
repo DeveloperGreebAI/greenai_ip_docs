@@ -3,7 +3,7 @@
 Rules and per-batch steps: `.claude/plans/00_master_plan.md` (the batch steps are in plans 01, 02 and 03).
 Never redo a batch marked **Done**. Update this file at the end of every batch.
 
-**Next IDs:** NF-014 · VI-017
+**Next IDs:** NF-022 · VI-024
 
 | Batch | Pages | ¶ / claims | Status | NF added | VI added | Date |
 |---|---|---|---|---|---|---|
@@ -11,8 +11,8 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 | 1 | 1–5 | Title, ¶1–19, Table 1 | Done | 2 | 5 | 18 Dec 2026 |
 | 2 | 6–10 | ¶20–43, Table 2 | Done | 9 | 7 | 18 Dec 2026 |
 | 3 | 11–15 | ¶44–55, Table 3 | Done | 2 | 4 | 19 Dec 2026 |
-| 4 | 16–20 | ¶56–75 | Not started | | | |
-| 5 | 21–25 | ¶76–90, Table 4 | Not started | | | |
+| 4 | 16–20 | ¶56–75 | Done | 3 | 3 | 19 Dec 2026 |
+| 5 | 21–25 | ¶76–90, Table 4 | Done | 5 | 4 | 19 Dec 2026 |
 | 6 | 26–30 | ¶91–106, Table 5 | Not started | | | |
 | 7 | 31–35 | ¶107–126, Table 6 | Not started | | | |
 | 8 | 36–40 | ¶127–144 | Not started | | | |
@@ -55,14 +55,32 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Figures: all 15 titles in ¶[0049] match. Docker was still paused, so no PNGs; the dashed-line check was done on the PDF drawing commands (Fig 4 step 460 is dashed, as stated).
 - For Batch 7 (ledger, ¶107+): coins can be granted down the org tree (`greenai_nexus/apps/api/migrations/011_node_credit_budgets.sql:5`, returns in 013), but `wallet.reserve` checks only the user's wallet (`billing/wallet.py:375-400`). Check whether any node pool is ever charged.
 - For Batch 7 (audit): E-moot audit table is append-only via revoked UPDATE/DELETE/TRUNCATE (`E-moot/backend/migrations/versions/20261020_0003_identity_tables.py:318-330`); already cited in NF-013.
+- VI-013 revised after Batch 3 (19 Dec 2026, at the user's request): the first text undersold the org tree. It now lists what the tree really controls (workspace access per node with inheritance that can only narrow, models and tools per node, paid allocations at the root, coin budgets down the tree, admins limited to their branch) and the four gaps. Rewritten in the findings file, the artifact and the Google Doc (the Google Doc had no comments, checked first); Related now adds VI-006.
 - ¶[0055] runs onto Page 16, Line 1; it was covered here. Batch 4 starts at ¶[0056] (Page 16, Line 2).
+
+**Batch 4 (19 Dec 2026):**
+- Covered ¶[0056]–[0075]; ¶[0075] sits on Page 21, Line 1 and was covered here. Batch 5 starts at ¶[0076] (Page 21, Line 3).
+- New: NF-014 HSM 240 and key set 242–248, gateway crypto module 106, encryption at rest (High: Claim 3, Page 44, Line 7); NF-015 namespaced KV-cache allocator 253 (Claim 51); NF-016 monitoring engine 180 (Claim 28); VI-017 admins can read users' chats (contradicts "without access to raw user contexts", governance interface 190); VI-018 step 410 identity assertion (signed session exists; no IdP, single role, no correlation id, audio not turned into text first); VI-019 ¶[0064]/[0065] order (Document defect).
+- XR lines added under NF-001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 013 and VI-006, 007, 008, 009, 010, 011, 013. The full step trace 410–470 with file:line is in the VI-008 XR.
+- Figures 2, 3, 4 and 14: labels and numerals match ¶[0057]–[0075] (text check only; no PNGs). New numerals on these pages are all in Table 3 (some as ranges, e.g. 131–137, 242–248); 110a/b, 120a/b and 212 are already in VI-015.
+- Not filed (implemented): context assembly, i.e. dedup and rerank in the legal service and numbered source tags in Nexus; streaming back to the portal; coin hold after model choice (matches ¶[0075]). Noted in the VI-008 XR: passages are capped by count (top 20), not by a token budget.
+- For Batch 5 (¶76+): the legal service is called with the query only (`greenai_nexus/apps/api/server.py:2268-2315`); if the search fails, chat goes on without sources (`:2324`).
+
+**Batch 5 (19 Dec 2026):**
+- Covered ¶[0076]–[0090]; ¶[0090] runs onto Page 26, Lines 1–2 and was covered here. Batch 6 starts at ¶[0091] (Page 26, Line 3).
+- New: NF-017 dense/hybrid search with rank fusion (only English BM25 exists); NF-018 bounded refill; NF-019 Table 4 metadata (2 of 8 fields: passage id, collection; 6 missing); NF-020 cosine dedup and token-budget truncation; NF-021 rule engine 144 and gate 146; VI-020 real search pipeline (100 candidates per collection, rerank, top 20, not 25–50); VI-021 assembly exists without entitlement; VI-022 raw query leaves the premises unmasked and is logged with passage text by default (contradicts ¶[0076]); VI-023 PII encoder vs encoder 142.
+- XR lines added under NF-001, 003, 004, 005, 006, 007, 012, 013 and VI-007, 008, 009, 011, 012.
+- Figures 5, 8, 9, 10, 11 (text check only, no PNGs): labels and numerals match the text; Fig 8 shows 3 of 10 removed, 7 kept, as in ¶[0086].
+- Not filed (implemented): reranking (Qwen3-Reranker-0.6B cross-encoder), numbered source tags with links, sliding windows in the PII encoder.
+- Wording fix after Batch 5 (19 Dec 2026, at the user's request): NF-021, VI-020, VI-021, VI-023 and the NF-001 XR now say the models are self-hosted, not "AI models" that readers could take for an outside service. The PII model CobuildX-AI/cbx-indic-pii-extractor-58M is baked into our own Docker image at build time (PII_Guardrail/Dockerfile:3-16) and uses only the CPU (CPU-only onnxruntime in requirements.txt:3; app/engine.py:40; no GPU request in docker-compose.yml). Second fix the same day: the team says the PII service runs on the rented E2E GPU server with the reranker, so the text now says it runs there but does not use the GPU. Not yet changed: NF-001's main text and master plan section 1 still say Hostinger runs PII_Guardrail (waiting for the user). No outside AI service is called by either. Changed in the md files, both artifacts and the Google Doc (no comments on it, checked first). Rule for later batches: say "self-hosted model" or "detection/ranking model we run ourselves", never just "AI model".
+- For Batch 6 (Table 5): the PII service has a whole-prompt "block" action (PII_Guardrail/app/main.py:203-205), but Nexus never uses it; it calls /v1/detect and masks only (greenai_nexus/apps/api/model_router/privacy/client.py:138-142). Entity labels are listed in greenai_nexus/apps/api/model_router/privacy/settings.py:20-21.
 
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797622197-6dd8` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797622200-cfa6` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797661908-ddb9` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797661913-42ca` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

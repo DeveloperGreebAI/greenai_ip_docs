@@ -66,6 +66,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: High      - Related: NF-003
 - XR: Page 8, ¶[0035], Line 7 → VI-006
 - XR: Page 9, ¶[0039], Line 11 → VI-006
+- XR: Page 19, ¶[0069], Line 8 (step 420) → VI-006
 
 ### VI-007 | Page 6, ¶[0022], Line 4 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -77,6 +78,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: High      - Related: NF-005, VI-008
 - XR: Page 4, ¶[0016], Line 8 → VI-007
 - XR: Page 8, ¶[0036], Line 8 → VI-007
+- XR: Page 20, ¶[0071], Line 3 (step 440) → VI-007
+- XR: Page 24, ¶[0087], Line 3; Page 24, ¶[0088], Line 4 (adds: today the product follows the upper, prompt-only branch of Figure 9: the PII check, when on, sees only the user's sentence, and retrieved text goes to OpenRouter unchecked) → VI-007
 
 ### VI-008 | Page 9, Table 2, Line 6 | 5.1 Table 2, row "Pipeline ordering"
 - Theme: Classification & PII
@@ -89,6 +92,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 9, ¶[0036], Line 1 → VI-008
 - XR: Page 12, ¶[0047], Line 3 → VI-008
 - XR: Page 12, ¶[0048], Line 4 (adds: ¶[0048] says a check on the request before retrieval cannot see the retrieved passages. That is what the code does: PII check at greenai_nexus/apps/api/server.py:2170-2179, retrieval later at :2266-2324) → VI-008
+- XR: Page 17, ¶[0060], Line 1 (six stages in a strict, mandatory sequence); Page 19, ¶[0067], Line 6 to Page 21, ¶[0075], Line 1 (steps 410–470) (adds: the real chat path, in order: session check (greenai_nexus/apps/api/server.py:1838-1858); early coin check (:2159); PII check on user turns (:2172); Auto routing starts (:2195); legal search (:2268-2315), deduplicated and reranked by the legal service (greenai_legal/retrieval_api/retrieval_service.py:297, :304-317) and formatted with numbered source tags (greenai_nexus/apps/api/retrieval.py:161-189; chat_engine.py:669-686); coin hold on the final prompt (server.py:2468-2477); send to OpenRouter (chat_engine.py:282) and stream back (server.py:2698); settle (server.py:541-553). The assembler limits passages by count, top 20 (retrieval_service.py:34), not by a token budget. Admission after model choice matches ¶[0075]; the missing steps are the entitlement check (420) and classification of the assembled context (440)) → VI-008
+- XR: Page 24, ¶[0087], Line 3 (classification strictly after retrieval and assembly is "the architectural ordering upon which the present invention rests") → VI-008
 
 ### VI-009 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -100,6 +105,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: High      - Related: NF-006, NF-007
 - XR: Page 5, ¶[0018], Line 3 → VI-009
 - XR: Page 9, Table 2, row "Sovereignty enforcement mechanism", Line 7 → VI-009
+- XR: Page 20, ¶[0072], Line 4 (step 450) → VI-009
+- XR: Page 24, ¶[0088], Line 4 (restricted case dispatched on interface 110 only) → VI-009
 
 ### VI-010 | Page 6, ¶[0024], Line 6 | 3 Objects of the invention
 - Theme: Admission control & budgets
@@ -114,6 +121,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 9, Table 2, row "Resource and budget governance", Line 8 → VI-010
 - XR: Page 11, ¶[0044], Line 2 → VI-010
 - XR: Page 11, ¶[0045], Line 3 (adds: the coin hold is atomic, as the wallet row is locked first, greenai_nexus/apps/api/billing/wallet.py:70, :375-400, but it checks only the user's own wallet. Coins can be handed down the organisation tree, greenai_nexus/apps/api/migrations/011_node_credit_budgets.sql:5, yet a hold does not check those node pools. Batch 7 checks the ledger in full) → VI-010
+- XR: Page 20, ¶[0073], Line 5 and Page 20, ¶[0074], Line 6 (adds: option (iii) now includes refusing, which is what the code does today: 402 or 409, greenai_nexus/apps/api/server.py:2468-2477. Reconciling from appliance telemetry corresponds to settling the hold against the cost OpenRouter reports, server.py:541-553) → VI-010
 
 ### VI-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Classification & PII
@@ -123,6 +131,8 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: By default the product fails open, which is the opposite of the doc's promise.
 - Suggested change for doc authors: Say that fail-closed is a setting the institution turns on, or change the default before filing.
 - Severity: Medium      - Related: NF-010, VI-007
+- XR: Page 20, ¶[0072], Line 4 (fail closed on low confidence or fault) → VI-011
+- XR: Page 22, ¶[0082], Line 13 (entitlement deny-by-default, fail-closed); Page 25, ¶[0089], Line 2 (gate 146 returns restricted on timeout or fault) → VI-011
 
 ### VI-012 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -133,6 +143,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Back the claim with measurements once the features exist, or remove it.
 - Severity: Medium      - Related: NF-003, NF-006
 - XR: Page 11, ¶[0046], Line 5 and Page 12, Line 1 (adds: targets of under 20 ms per candidate on a 25–50 shortlist, under 5 ms per directory lookup, and under 50 ms to classify about 4,000 tokens. Nothing measures these. The PII service times each call, PII_Guardrail/app/main.py:243-253, and has a load test with four short prompts and no stored results, PII_Guardrail/scripts/load_test.py:15-20, :72. Searched latency, p95, benchmark, perf_counter, elapsed in all four repos) → VI-012
+- XR: Page 23, ¶[0084], Line 3 (repeats under 5 ms per lookup and under 20 ms per candidate); Page 24, ¶[0089], Line 6 (repeats 4,000 tokens in under 50 ms) → VI-012
 
 ## Batch 3 (pages 11–15)
 
@@ -140,10 +151,11 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Theme: Identity, portal & integration
 - Category: Partial
 - Doc says: A directory store 300 on the premises holds "institutional principals, role hierarchies, departmental memberships, attribute predicates, and passage-level entitlements", and is kept in sync with the institution's identity provider 600 (continues on Page 16, Line 1).
-- Code reality: Partly. Nexus keeps users and an organisation tree in its own Postgres database: tree nodes with a parent, and each user placed on one node (greenai_nexus/apps/api/migrations/004_organization_hierarchy.sql:3-18), with node types and free-text role names (007_organization_role_hierarchy.sql:3-12). That covers principals, a role hierarchy and departments. Missing: attribute predicates (no attribute rules found in workspace_access.py or database.py), passage-level entitlements (NF-003), and sync with an identity provider (NF-011). Users are added by hand or by an admin bulk import (greenai_nexus/apps/api/database.py:555-577), not synced. The database runs on rented hosting, not on premises (stated by the team).
-- Why it matters: The doc treats the directory store as the authority for every per-passage decision. Today the tree only decides which workspaces a user can open.
-- Suggested change for doc authors: Describe the organisation tree as the directory store that exists; mark attribute predicates, passage entitlements and identity-provider sync as planned.
-- Severity: Medium      - Related: NF-011, NF-003, VI-004
+- Code reality: Partly (revised 19 December 2026 after a recheck). Nexus keeps its own users and an organisation tree in its Postgres database: nodes with a parent, each user placed on one node (greenai_nexus/apps/api/migrations/004_organization_hierarchy.sql:3-18), node types and free-text role names (007_organization_role_hierarchy.sql:3-12). The tree is the live access-control backbone: (a) workspaces are switched on per node, and a child node inherits its parent's settings and can only narrow them (greenai_nexus/apps/api/database.py:1391-1396); access comes only from nodes (migrations/056_tree_only_workspace_access.sql:1-5); (b) per node, the admin picks the models and tools (file upload, image, slide, audio, video) allowed in each workspace, and empty means none (migrations/043_workspace_assignment_access.sql:1-6); (c) paid workspaces are allocated to the institution's root node with start and end dates (root_workspace_allocations; workspace_access.py:1-7; migrations/070); (d) coin budgets flow down the tree, institution to child nodes to accounts (migrations/011_node_credit_budgets.sql:1-3; database.py:3199, :3265); (e) a node admin can manage only their own branch (database.py:1350-1351). So principals, a role hierarchy, departmental membership and inherited node-level permissions exist. Missing: (1) attribute predicates: access depends only on the node, with no rules on user attributes such as year or clearance (none found in workspace_access.py or database.py); (2) passage-level entitlements: the finest level is a workspace, and its whole corpus is searched for everyone allowed in (NF-003, VI-006); (3) identity-provider sync: users are added by hand or by admin bulk import (database.py:555-577) (NF-011); (4) on premises: rented hosting (stated by the team).
+- Why it matters: The doc treats the directory store as the authority for every per-passage decision. Today's tree is a solid base for collection-level control (which workspaces, models, tools and coins a node gets), but it never decides access to a single passage.
+- Suggested change for doc authors: Describe the organisation tree, with its inherited node-level permissions, as the directory store that exists today; mark attribute rules, per-passage rights and identity-provider sync as planned.
+- Severity: Medium      - Related: NF-011, NF-003, VI-004, VI-006
+- XR: Page 19, ¶[0069], Line 8 (evaluator 134 checks the principal's roles and attributes in directory store 300 or cache 136) → VI-013
 
 ### VI-014 | Page 14, Table 3, Line 24 | Master reference numeral index (Table 3), rows "160 | Pre-dispatch admission controller | 700" and "200 | On-premises inference appliance | 710–760"
 - Theme: Document defects
@@ -172,3 +184,72 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The figure list promises something the figure does not show.
 - Suggested change for doc authors: Add tenant boundaries to Figure 13, or remove "and multi-tenant boundaries" from its description.
 - Severity: Low
+
+## Batch 4 (pages 16–20)
+
+### VI-017 | Page 17, ¶[0060], Line 7 | 7.2 Gateway appliance (Figure 2), stage 6
+- Theme: Identity, portal & integration
+- Category: Wrong/contradicts
+- Doc says: An administrative governance interface 190 lets authorised administrators configure role allocations, sensitivity taxonomy policies and model catalogues "without gaining access to raw restricted user contexts".
+- Code reality: Configuration exists: per organisation node, admins choose the models and tools allowed in each workspace (greenai_nexus/apps/api/migrations/043_workspace_assignment_access.sql:1-6) and hand coin budgets down the tree (migrations/011_node_credit_budgets.sql:1-3; database.py:3199, :3265); see VI-013. There is no sensitivity taxonomy setting (NF-005). But admins can read users' conversations: the History page (greenai_nexus/apps/api/server.py:992-1022) shows full transcripts. A super_admin sees every institutional account, an admin sees every institutional account in their branch of the tree, and any user with people reporting to them sees those people (database.py:3989-4020; can_review_history, server.py:1836-1837). Personal accounts are hidden; a super_admin can open one only under a time-limited exceptional grant, and each transcript opened that way is written to the audit table (database.py:4176-4196; server.py:1013-1014; migrations/068_accounts.sql:118).
+- Why it matters: The doc promises that administrators never see raw user contexts. Today they can read questions and answers, which may contain material drawn from restricted documents.
+- Suggested change for doc authors: Describe the current reviewer access (and its logging for personal accounts), or mark the separation of admins from user content as planned.
+- Severity: Medium      - Related: VI-013, NF-005, NF-010
+
+### VI-018 | Page 19, ¶[0068], Line 7 | 7.4 End-to-end method, step 410 (Figures 4, 14)
+- Theme: Identity, portal & integration
+- Category: Partial
+- Doc says: The user signs in through portal 500 against identity provider 600. The gateway checks a cryptographically signed identity assertion with the principal identifier, an authoritative role set and a department identifier, and gives the request a unique correlation identifier. Voice or multimodal input is turned into text before the request is formed.
+- Code reality: Mostly there. After sign-in, Nexus issues a session cookie signed with HMAC-SHA256 that carries the user id, email, role, organisation node (the department) and an expiry (greenai_nexus/apps/api/server.py:1822-1830). Every request checks the signature and expiry and reloads the user from the database (server.py:1838-1858; main.py:220-229). Differences: (1) Nexus signs the assertion with its own login, not an institutional identity provider (NF-011); (2) one role per account, not a role set (migrations/001_initial.sql:10); (3) no request correlation id: searched request_id, correlation_id, x-request-id, trace_id in greenai_nexus/apps/api; a chat is tracked by the conversation id the browser sends (server.py:1898) and the saved message ids; (4) audio is attached and the model is asked to transcribe or analyse it, so it is not turned into text before the request (server.py:283, :346).
+- Why it matters: Step 410 is the first step of the claimed method. The signed session is a good match, but the doc's role set and identity provider do not exist yet.
+- Suggested change for doc authors: Describe the signed session as the identity assertion, with one role and the organisation node. Mark identity-provider sign-in, role sets and request correlation ids as planned.
+- Severity: Medium      - Related: NF-011, VI-004, VI-013
+
+### VI-019 | Page 18, ¶[0064], Line 3 | 7.3 On-premises inference appliance (Figure 3)
+- Theme: Document defects
+- Category: Document defect
+- Doc says: ¶[0064] says controller 250 works "through three cooperating modules", but the list does not follow it. ¶[0065] comes next and describes a feature of "the model runtime and hot-swap manager 252" before 252 is introduced. The three modules (252, 254, 256) then appear as unnumbered bullets after ¶[0065] (Page 18, Line 5 to Page 19, Line 3).
+- Code reality: Not a code matter. The order was checked in the extracted text (.claude/extract/spec_pages.md, Page 18, Lines 3-5 and Page 19, Lines 1-3). Figure 3 shows all of 250, 252, 253, 254 and 256, so the figure is consistent.
+- Why it matters: Minor. A reader meets the hot-swap manager before it is introduced, and the bullet list ends up inside ¶[0065] by numbering. A claim reader citing "¶[0064]" for the three modules will not find them there.
+- Suggested change for doc authors: Move ¶[0065] after the three bullets (or after the bullet for 252), so the list follows ¶[0064] directly.
+- Severity: Low
+
+## Batch 5 (pages 21–25)
+
+### VI-020 | Page 21, ¶[0077], Line 4 | 7.5 Retrieval, hybrid index search engine 132
+- Theme: Retrieval & entitlement
+- Category: Partial
+- Doc says: Hybrid dense plus BM25 search fused into a shortlist of "for example, K equal to 25 to 50 initial candidates". ¶[0084] (Page 23, Line 3) gives 25 to 50 as the preferred shortlist.
+- Code reality: Search exists but differs. It is keyword-only BM25 in English (NF-017). It searches up to three routed collections in parallel, 100 candidates each (greenai_legal/retrieval_api/retrieval_service.py:33, :257-283), removes exact repeats (:297), keeps 100 (:300), reranks them with the Qwen3-Reranker-0.6B cross-encoder on our own self-hosted GPU service, on E2E cloud as stated by the team (:304-317; greenai_legal/qwen3_legal_reranker.py:17) and returns 20 (:34). So the shortlist is 100, not 25 to 50. A court named in the question narrows the search (:262-265).
+- Why it matters: The numbers in the doc do not match the product, and the main idea (dense plus keyword search) is only half there.
+- Suggested change for doc authors: State the real pipeline (route, BM25, remove repeats, 100 candidates, rerank, top 20), or present the doc's numbers as an example of a planned embodiment.
+- Severity: Medium      - Related: NF-017, NF-018
+- XR: Page 23, ¶[0084], Line 3 (shortlist of 25 to 50) → VI-020
+
+### VI-021 | Page 23, ¶[0083], Line 2 | 7.5 Context assembly, steps 540-550
+- Theme: Retrieval & entitlement
+- Category: Partial
+- Doc says: Only entitled passages reach assembler 135, which reranks them, removes near-duplicates, truncates to a token budget, adds citation anchors and provenance, and writes context buffer 137. If none survive, it builds a zero-retrieval context or returns a notice.
+- Code reality: Most of it exists, without the entitlement part. Reranking: yes, with a cross-encoder reranker, but over all 100 candidates, since none are removed for access (greenai_legal/retrieval_api/retrieval_service.py:304-317). Deduplication and truncation: different (NF-020). Citation anchors: yes, each passage becomes "[Source N]" with title, court, case number and link (greenai_nexus/apps/api/retrieval.py:161-189), and the model's [Source N] markers are later replaced with the links (retrieval.py:192-226). No sources: chat goes on without them (greenai_nexus/apps/api/server.py:2305-2306); for included (free) use, the user is offered paid use instead (server.py:2328-2329). If the search fails, chat also goes on without sources and only prints a log line (server.py:2323-2324).
+- Why it matters: The assembly step is real and can be described as it is. The doc's version adds entitlement and token rules that the code does not have.
+- Suggested change for doc authors: Describe today's assembly as it is; keep entitlement and token budgeting as planned.
+- Severity: Medium      - Related: NF-020, NF-003, VI-008
+
+### VI-022 | Page 21, ¶[0076], Line 3 | 7.5 Retrieval, query embedding generator 131
+- Theme: Routing & egress
+- Category: Wrong/contradicts
+- Doc says: The query embedding generator 131 runs on the gateway or the inference appliance "so that raw user queries never leave the premises during retrieval".
+- Code reality: The opposite happens. Nexus builds the search query from the user's original words (greenai_nexus/apps/api/server.py:1916), and the code comment says the unmasked text is kept "for the legal retrieval search" (server.py:2166-2167). The PII check masks only the copy sent to the model (server.py:2169-2176). The unmasked question goes to the legal service (chat_engine.py:660), even with the PII Guardrail on. That service runs on E2E cloud, not on the premises (stated by the team). It turns the query into terms itself (greenai_legal/retrieval_api/retrieval_service.py:257) and writes the full query, and by default the full text of every returned passage, to its log (LOG_RETRIEVED_CHUNKS defaults to true; retrieval_service.py:37, :360-381).
+- Why it matters: The doc says raw questions stay inside. Today they leave the institution unmasked and are kept in a cloud log.
+- Suggested change for doc authors: Remove or reword "raw user queries never leave the premises", or mark it as planned. (Outside the doc: the team may want to review that search gets the unmasked question and that the log keeps passage text by default.)
+- Severity: Medium      - Related: NF-001, VI-007, NF-017, NF-013
+
+### VI-023 | Page 24, ¶[0089], Line 6 | 7.6 Classifier 140, encoder 142 (Figure 11)
+- Theme: Classification & PII
+- Category: Partial
+- Doc says: Encoder 142 is a compact fine-tuned transformer encoder (BERT, RoBERTa, DeBERTa, XLM-R or IndicBERT) on the gateway processor or a gateway neural processing unit. It reads the assembled context with sliding or hierarchical windows, outputs calibrated probabilities over institutional sensitivity classes, classifies 4,000 tokens in under 50 ms, and can be re-trained on the institution's own restricted documents.
+- Code reality: An encoder exists, but it does a different job. The PII Guardrail runs one small open encoder, CobuildX-AI/cbx-indic-pii-extractor-58M, self-hosted: its files are baked into our own Docker image at build time (PII_Guardrail/Dockerfile:3-16), and it runs with ONNX Runtime on the CPU only, not the server's GPU (PII_Guardrail/requirements.txt:3; PII_Guardrail/app/engine.py:1-5, :38-40; PII_Guardrail/docker-compose.yml:11-44). No outside AI service is called. It does use overlapping sliding windows on long text (engine.py:44-61), which matches the doc. But: (1) it tags each token with a personal-data type (name, phone, Aadhaar and so on) by argmax, with no probabilities and no sensitivity classes (engine.py:56, :63-100); (2) it reads user turns only, not the assembled context (VI-007); (3) it runs as a separate service on our rented hosting, not inside a gateway appliance (stated by the team); (4) no repo has training or fine-tuning code (searched train, fine-tune, Trainer in PII_Guardrail); (5) the 50 ms figure is not measured (VI-012).
+- Why it matters: A reader could take the PII Guardrail for encoder 142. It shares the model type and the sliding windows, but not the input or the output.
+- Suggested change for doc authors: Describe the PII Guardrail as a personal-data tagger; mark the sensitivity-class encoder as planned.
+- Severity: Medium      - Related: NF-005, NF-021, VI-007, VI-012
+- XR: Figure 11 (PDF page 11), box 142 → VI-023
