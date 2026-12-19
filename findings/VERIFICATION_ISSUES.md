@@ -167,6 +167,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 26, Table 5, row "RESTRICTED_FAIL_CLOSED", Line 11 (a classifier timeout, low confidence, corrupted metadata or unknown encoding gives a restricted class; today, when the PII service fails, the original text is sent by default) → VI-011
 - XR: Page 41, ¶[0147], Line 4 (Example 9: low confidence or a fault resolves toward confinement, never toward egress on NIC 120. Adds: the defaults are still off and open: PII_GUARD=off and PII_FAIL_MODE=open (greenai_nexus/apps/api/model_router/config/flags.py:39-50; greenai_nexus/.env.example:114, :117). The Docker compose file does not set them; it reads the server's own .env file (greenai_nexus/infra/docker/compose.yml:44, :61, :106, :132), which was not opened, so the live values are Unverified. With enforce and closed, a fault refuses the chat with 503 (greenai_nexus/apps/api/model_router/privacy/protect.py:196-200; server.py:2171-2175); it does not run the request on premises. Low confidence cannot be detected, as the model gives no confidence score (NF-021)) → VI-011
 - XR: Page 46, Claim 10, Line 3 (deny by default when entitlement cannot be confirmed; there is no entitlement check to fail); Page 46, Claim 13, Line 6 (restricted when confidence is below a threshold; no confidence score exists, NF-021); Page 49, Claim 41, Line 5 (any uncertainty or classifier fault keeps the request on interface 110, never 120. Adds: as for Page 41 above, the defaults are off and open (greenai_nexus/apps/api/model_router/config/flags.py:39-50), and with enforce and closed a fault refuses the chat with 503 (server.py:2171-2175) instead of running it on premises) → VI-011
+- Team decision (19 Dec 2026): Change the document. In production, personal-data masking is on and set to fail closed (stated by the team; production settings are kept outside the code): if the masking check cannot run, the chat is refused and nothing is sent. Describe fail-closed this way. It does not move the chat to our own server, and there is no classifier confidence to fail on (NF-005, NF-021). For "auditable", see NF-010 and NF-013. (greenai_nexus/apps/api/server.py:2170-2174; the code's defaults are off and open, model_router/config/flags.py:39-50, so each installation must set PII_GUARD=enforce and PII_FAIL_MODE=closed)
 
 ### VI-012 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -238,6 +239,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The doc promises that administrators never see raw user contexts. Today they can read questions and answers, which may contain material drawn from restricted documents.
 - Suggested change for doc authors: Describe the current reviewer access (and its logging for personal accounts), or mark the separation of admins from user content as planned.
 - Severity: Medium      - Related: VI-013, NF-005, NF-010
+- Team decision (19 Dec 2026): Change the document. Remove "without gaining access to raw restricted user contexts" and describe the real rules: an institution's admins can read the chats of the institutional users in their part of the organisation tree, and a user can read the chats of the people who report to them. Personal (individual) accounts are private to their owner; the GreenAI Super Admin can open one only under a time-limited exceptional access with a written reason, and every chat opened that way is logged. The document never mentions personal accounts: add them. There is no sensitivity taxonomy setting (NF-005). (greenai_nexus/apps/api/database.py:3989-4020, :4176-4196; server.py:1835-1836; migrations/068_accounts.sql:17, :118)
 
 ### VI-018 | Page 19, ¶[0068], Line 7 | 7.4 End-to-end method, step 410 (Figures 4, 14)
 - Theme: Identity, portal & integration
@@ -291,6 +293,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The doc says raw questions stay inside. Today they leave the institution unmasked and are kept in a cloud log.
 - Suggested change for doc authors: Remove or reword "raw user queries never leave the premises", or mark it as planned. (Outside the doc: the team may want to review that search gets the unmasked question and that the log keeps passage text by default.)
 - Severity: Medium      - Related: NF-001, VI-007, NF-017, NF-013
+- Team decision (19 Dec 2026): Change the document. For the hosted service, remove "so that raw user queries never leave the premises during retrieval": the legal search, on our own server on E2E cloud, receives the original question, and only the copy sent to the AI model is masked. In the on-premises version the search runs inside the institution, so the sentence holds there. Recommendation outside the document: the legal service's log should keep passage IDs only, not the passage text. (greenai_nexus/apps/api/server.py:1916, :2165-2167; chat_engine.py:660; greenai_legal/retrieval_api/retrieval_service.py:37, :379: LOG_RETRIEVED_CHUNKS is true by default)
 
 ### VI-023 | Page 24, ¶[0089], Line 6 | 7.6 Classifier 140, encoder 142 (Figure 11)
 - Theme: Classification & PII
@@ -403,6 +406,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Why it matters: The doc presents no-training terms as part of the setup. Today only free included use asks for them on each call; for paid use it depends on an account setting that cannot be seen in the code, while the privacy page promises it to everyone.
 - Suggested change for doc authors: Say how no-retention is enforced (a setting on each call, or an account-wide policy), or soften to "may be configured with". Separately, the team may want to confirm that the OpenRouter account setting covers paid chat.
 - Severity: Medium      - Related: NF-006, NF-007, NF-022, VI-009
+- Team decision (19 Dec 2026): Keep in the document – under development. Free use already asks OpenRouter, on every call, to use only providers that do not keep or train on the data. We will add the same rule to paid (coins) chat, so it matches the document and our privacy page. There is no NF entry for it: it is a small change. "Reachable exclusively via NIC 120 for affirmatively cleared contexts" is not in our product: there is no clearance step (NF-005), and separate network ports belong to the on-premises version (NF-007). (greenai_nexus/apps/api/included/privacy.py:28-32; paid Auto calls send only max_price, auto_call.py:176-181)
 
 ### VI-032 | Page 36, ¶[0127], Line 2 | 7.11 Figures 6, 7, 10, 11 and 12 against their descriptions
 - Theme: Document defects
@@ -514,3 +518,7 @@ A second VI label was added at the user's request:
 - **Change the document**: the authors change the text as the decision says.
 
 Medium, part 1 decided: VI-020 (Keep in the document – under development); VI-004, VI-012, VI-013, VI-018, VI-021, VI-023, VI-024, VI-025, VI-026, VI-027, VI-028, VI-029, VI-033 (Change the document). VI-004's decision corrects its Code reality: the organisation tree also has Sub-admin nodes. Medium, part 2 (VI-011, VI-017, VI-022, VI-031) and the Low entries are not decided yet.
+
+## Team decisions: Medium, part 2 (19 December 2026)
+
+Each entry was checked again against the specification text and the code before its decision was written. Medium, part 2 decided: VI-031 (Keep in the document – under development); VI-011, VI-017, VI-022 (Change the document). VI-011 relies on the team's statement that production runs with masking on and fail-closed; the production settings are not in the code. All Medium entries are now decided; the Low entries are not decided yet.

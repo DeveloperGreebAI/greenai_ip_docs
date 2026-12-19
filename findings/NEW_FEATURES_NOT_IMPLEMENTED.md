@@ -240,6 +240,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 39, ¶[0140], Line 6 to Page 40, Line 1 (Example 2: the signed audit record carries a non-transmission attestation for interface 120) → NF-010
 - XR: Page 42, Table 7, row "Ex-post verifiability", Line 10 (no test or record shows this; see VI-033); Page 44, Claim 3, Line 9 (a signed record that the context ran on the accelerators and was not sent elsewhere) → NF-010
 - XR: Page 47, Claim 20, Line 4 (each decision, the interface chosen and the egress check recorded, so that it can be shown no restricted context left on interface 120); Page 48, Claim 28, Line 2 (audit writer 170 records each decision, class, route and admission outcome) → NF-010
+- Team decision (19 Dec 2026): Under development. Each chat already leaves a record that admins can see: the Credits dashboard shows the user, time, model, provider, tokens, coins, the Auto routing choice and the legal-check result, and Chat history shows the full chat (the text of personal accounts is hidden). Which passages were used is not stored. We will add to each chat's record where it ran (standard, or sovereign on our own server) and make the records tamper-evident (NF-013), so an auditor can show from the records that sovereign chats stayed on our server. Authors: keep the auditor's proof, written for sovereign chats; remove the parts about a classified "restricted assembled context" (NF-005). (greenai_nexus/apps/api/database.py:3417-3470; server.py:992-1022)
 
 ### NF-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Identity, portal & integration
@@ -253,6 +254,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 33, ¶[0117], Line 14 (adds: adapters for LDAPv3, Kerberos or Active Directory, SAML 2.0 and OIDC mirror role changes within minutes and raise a policy epoch, so old rights are revoked at passage level. None of these adapters exist. There is no policy epoch; the nearest is that the user record is read again on every request, so an admin's move of a user in the organisation tree applies at the next request (greenai_nexus/apps/api/server.py:1856-1859), and session_version signs a user out everywhere, but only on password change or account closure (greenai_nexus/apps/api/migrations/037_session_version.sql:1-3; accounts/service.py:580, :624)) → NF-011
 - XR: Page 37, ¶[0134], Line 5 (Figure 13: identity provider 600 syncs with directory store 300; labels match the drawing); Page 38, ¶[0137], Line 8 to Page 39, Line 1 (best mode: replicated in-memory LDAP and attribute-based policy engine synced by SAML 2.0 or OIDC, with passage lookups under 5 ms; none exists, so the 5 ms figure cannot be checked: Unverified) → NF-011
 - XR: Page 46, Claim 10, Line 3 (policy epoch raised whenever entitlements change in directory 300; none, see the Page 33 XR above); Page 48, Claim 36, Line 10 (directory 300 synced with identity provider 600 over LDAP, Active Directory, SAML or OIDC); Page 49, Claim 37, Line 1 (sources 710-740) → NF-011
+- Team decision (19 Dec 2026): Under development. Users will sign in with their institution's existing login through single sign-on: OpenID Connect first (it covers Microsoft and Google accounts), SAML 2.0 later. Our own login stays as a backup, and each user is placed in the organisation tree as today. The on-premises version works the same way, using the institution's own login server. Not in our product: a "policy epoch" that revokes per-passage rights (NF-003), and connectors that pull documents from the institution's systems (NF-012). Authors: keep single sign-on; remove the policy epoch and the repository connectors.
 
 ## Batch 3 (pages 11–15)
 
@@ -268,6 +270,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 37, ¶[0134], Line 5 (Figure 13: sources 710 LMS, 720 research, 730 admin and 740 exams feed ingestion pipeline 750 into store 220; labels match the drawing) → NF-012
 - XR: Page 41, ¶[0146], Line 3 (Example 8: a passage from a scanned archive, read by OCR through pipeline 750, whose paper confidentiality marking was lost. Adds: no OCR or ingestion code exists, as above) → NF-012
 - XR: Page 47, Claim 19, Line 3 (collections of exam papers, grading rubrics, course materials, unpublished research data, grant memos, administrative records and policies. Adds: no product holds such collections. Searched exam paper, examination, rubric, grant memo in greenai_nexus/apps, greenai_legal, PII_Guardrail/app and E-moot/backend/app: hits only in E-moot, where the memorial rubric is a list of marking criteria for human moot-court judges (E-moot/backend/app/constants/memorial_scoring.py:1-8), not a searchable collection; the legal collections hold public Indian law only, NF-003); Page 49, Claim 37, Line 1 (on-premises pipeline 750 from sources 710-740, splitting documents into passages and keeping passage-level entitlement data without stopping live use) → NF-012
+- Team decision (19 Dec 2026): Not in our product as described. A custom workspace works like the legal workspace: our team takes the documents the institution gives us (for example a syllabus), prepares them and loads them into a search collection that only that institution's workspace uses, and the AI answers from it. Users do not upload documents, and nothing is taken in continuously from the institution's systems. The document must change: replace the always-running ingestion pipeline 750, the connectors to sources 710-740 and the OCR step with this. The loading scripts are not in the checked repos, so this description is stated by the team.
 
 ### NF-013 | Page 11, ¶[0043], Line 1 | 5.2 Effects of interface segregation
 - Theme: Audit & cryptography
@@ -285,6 +288,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 37, ¶[0134], Line 5 (Figure 13: external auditors verify HSM-signed logs from audit store 170); Page 38, ¶[0135], Line 1 (Figure 14, message 1418: record signed under key 246); Page 39, ¶[0140], Line 6 (Example 2: HSM 240 signs the audit receipt) → NF-013
 - XR: Page 42, Table 7, row "Ex-post verifiability", Line 10 (hash-chained records signed under key 246); Page 44, Claim 3, Line 9 (signing a record of execution and non-transmission) → NF-013
 - XR: Page 47, Claim 20, Line 4 (hash-chained, tamper-evident log 170 signed with key 246 in HSM 240); Page 48, Claim 28, Line 2 (hash-chained audit store) → NF-013
+- Team decision (19 Dec 2026): Under development. Each chat record and admin event will carry a fingerprint (hash) of the record before it, and the records will be signed, so an auditor can check that none was changed or removed. A small verify tool comes with it. On our hosted service the signing key is a server key; in the on-premises version it is held in the HSM (NF-014). Authors: keep it; remove the per-passage entitlement and classification events (NF-003, NF-005).
 
 ## Batch 4 (pages 16–20)
 
@@ -309,6 +313,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Suggested change for doc authors: Mark as a planned embodiment of the inference appliance.
 - Severity: Medium      - Related: NF-008, NF-004
 - XR: Page 50, Claim 50, Line 6 (key-value cache pages pre-allocated for an estimated length); Page 50, Claim 51, Line 7 (as above; Figure 3 does not show the scrubbing, VI-030) → NF-015
+- Team decision (19 Dec 2026): Under development. On our own model server (NF-008), each request will carry a per-user cache key, so cached text is reused only between requests of the same user; cache sharing can also be turned off. Wiping each page before it is reused is not a standard vLLM option. Authors: soften that part, and Claim 51, to "may be overwritten before reuse"; remove the role set and policy epoch from the key (NF-003). (vLLM documentation, "Prefix caching": requests reuse each other's cache only when they carry the same cache_salt)
 
 ### NF-016 | Page 17, ¶[0060], Line 7 | 7.2 Gateway appliance (Figure 2), stage 6
 - Theme: Audit & cryptography
@@ -318,6 +323,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Suggested change for doc authors: Mark the monitoring engine as planned, or describe the timings that are stored today.
 - Severity: Medium      - Related: VI-012, NF-009
 - XR: Page 48, Claim 28, Line 2 (monitoring engine 180 records latency, throughput and entitlement-decision statistics; none, and there are no entitlement decisions to count, NF-003) → NF-016
+- Team decision (19 Dec 2026): Under development. Nexus will report its own figures (response time, requests per minute, errors) in the standard Prometheus format, and a Grafana dashboard will show them. Our own model server (vLLM) already reports its figures this way, including cache hits and requests waiting. This also gives measured numbers for Table 7 (VI-033). Authors: keep it; remove "entitlement-decision statistics" from Claim 28 (NF-003). (vLLM documentation, "Production metrics": vllm:num_requests_waiting, vllm:prefix_cache_hits, vllm:prefix_cache_queries)
 
 ## Batch 5 (pages 21–25)
 
@@ -369,6 +375,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Severity: Medium      - Related: VI-021, VI-008
 - XR: Figure 5 (PDF page 5), step 550 → NF-020
 - XR: Page 35, ¶[0126], Line 5 (Figure 5, step 550: re-rank, deduplicate, token-budget truncation) → NF-020
+- Team decision (19 Dec 2026): Under development, as part of context management. Removing exact repeats (the same passage ID) already exists. We will add removal of near-duplicates (the same or almost the same text under different IDs) and a limit on the passages by size in tokens instead of by count. Authors: keep it. (greenai_legal/routed_sparse_retrieve.py:36-54, called at greenai_legal/retrieval_api/retrieval_service.py:297; top 20 by count at :34)
 
 ### NF-021 | Page 25, ¶[0089], Line 1 | 7.6 Classifier 140: rule engine 144 and fail-closed gate 146 (Figure 11)
 - Theme: Classification & PII
@@ -434,6 +441,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Suggested change for doc authors: Mark the Table 6 record as planned, or list the fields stored today (usage row, router decision, coin hold).
 - Severity: Medium      - Related: NF-013, NF-010, NF-005, VI-022
 - XR: Page 47, Claim 20, Line 4 (each per-passage decision, classification, interface, egress check and admission outcome recorded; four of the seven Table 6 groups are partly stored today) → NF-025
+- Team decision (19 Dec 2026): Under development. Four of the seven groups are partly stored today (request id and time, user, model used, coin accounting) and shown on the Credits dashboard. We will add where the chat ran (standard or sovereign), the IDs of the passages used (never their text), and the chain hash and signature (NF-013). Authors: keep Table 6, but remove the context_classification group, the deny codes and exclusion counts (NF-003, NF-005) and the "defer" outcome (no waiting queue, NF-009). (greenai_nexus/apps/api/database.py:3417-3470)
 
 ## Batch 8 (pages 36–40)
 
@@ -541,3 +549,7 @@ At the user's request the NF labels were renamed, so the manager sees clearly wh
 - **Not in our product** (was "Not planned"): not a feature of our app; the document must change, as the named VI entry says.
 
 The High decision lines above were renamed to these labels. Medium, part 1 decided: NF-017 (Under development); NF-026 (Under development – on-premises version); NF-004, NF-018, NF-019, NF-021, NF-022, NF-023, NF-024, NF-027 (Not in our product). Medium, part 2 (NF-010, NF-011, NF-012, NF-013, NF-015, NF-016, NF-020, NF-025) and the Low entries are not decided yet.
+
+## Team decisions: Medium, part 2 (19 December 2026)
+
+Each entry was checked again against the specification text and the code before its decision was written. Medium, part 2 decided: NF-010, NF-011, NF-013, NF-015, NF-016, NF-020, NF-025 (Under development); NF-012 (Not in our product as described: a custom workspace is loaded by our team, like the legal workspace). All Medium entries are now decided; the Low entry (NF-002) is not decided yet.

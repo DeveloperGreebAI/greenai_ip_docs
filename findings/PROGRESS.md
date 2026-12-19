@@ -151,12 +151,19 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Now decided: NF 18 of 27 (all 8 High, 10 Medium); VI 19 of 34 (all 5 High, 14 Medium). Verified by re-reading the doc: 18 and 19 decision bullets, each under its own entry.
 - Next: Medium part 2 (12 entries needing the user's choice): NF-010, NF-011, NF-012, NF-013, NF-015, NF-016, NF-020, NF-025, VI-011, VI-017, VI-022, VI-031. Then Low (NF 1, VI 11). Then the "Missing from document" code sweep above.
 
+**Medium, part 2 (19 Dec 2026, at the user's request):**
+- Each of the 12 entries was checked again before writing: the quoted specification text against `.claude/extract/spec_pages.md` (all 12 match), and the code facts (no SSO, metrics, ingestion or chained log; dedup by ID only; fail-mode defaults; data_collection only for included use; history visibility rules). Two vLLM facts came from the vLLM docs (cache_salt for per-user cache isolation; Prometheus metrics with cache hits and waiting requests).
+- User's answers used: per-chat records already exist and are shown (checked: Credits dashboard `greenai_nexus/apps/api/database.py:3417-3470`, Chat history `server.py:992-1022`, My usage `billing/usage.py:225-247`; retrieved passages are not stored); a custom workspace is loaded by our team like the legal workspace, with no user upload or continuous intake (loading scripts are not in the repos, so stated by the team); production runs masking on and fail-closed (separate production settings, not in the code; the repo `.env` has `PII_FAIL_MODE=open`); institution admins read their users' chats, personal accounts are private.
+- Decided: NF-010, NF-011, NF-013, NF-015, NF-016, NF-020, NF-025 Under development; NF-012 Not in our product as described; VI-031 Keep in the document – under development; VI-011, VI-017, VI-022 Change the document. Written to both findings files, both artifacts, and the Google Doc (decision bullets and Decision summary), verified by re-reading the doc.
+- Now decided: NF 26 of 27 (all High and Medium); VI 23 of 34 (all High and Medium).
+- Next: Low entries (NF-002; 11 VI). Then the "Missing from document" code sweep (now also: personal accounts and their privacy rules, VI-017).
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797684161-76c7` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797684165-ddb9` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797688059-6268` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797688062-2bee` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 
