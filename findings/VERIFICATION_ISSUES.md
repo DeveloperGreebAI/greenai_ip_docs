@@ -25,6 +25,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 3, ¶[0009], Line 9 → VI-002
 - XR: Page 4, ¶[0014], Line 6 → VI-002
 - XR: Page 5, Table 1, Lines 5-10 → VI-002
+- XR: Page 30, ¶[0105], Line 5 (the cache-size relation and the cost formula are "not put forward as part of the invention"; legal scope, not checked) → VI-002
 
 ### VI-003 | Page 1, Line 8 | Title and whole document
 - Theme: Document defects
@@ -94,6 +95,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - XR: Page 12, ¶[0048], Line 4 (adds: ¶[0048] says a check on the request before retrieval cannot see the retrieved passages. That is what the code does: PII check at greenai_nexus/apps/api/server.py:2170-2179, retrieval later at :2266-2324) → VI-008
 - XR: Page 17, ¶[0060], Line 1 (six stages in a strict, mandatory sequence); Page 19, ¶[0067], Line 6 to Page 21, ¶[0075], Line 1 (steps 410–470) (adds: the real chat path, in order: session check (greenai_nexus/apps/api/server.py:1838-1858); early coin check (:2159); PII check on user turns (:2172); Auto routing starts (:2195); legal search (:2268-2315), deduplicated and reranked by the legal service (greenai_legal/retrieval_api/retrieval_service.py:297, :304-317) and formatted with numbered source tags (greenai_nexus/apps/api/retrieval.py:161-189; chat_engine.py:669-686); coin hold on the final prompt (server.py:2468-2477); send to OpenRouter (chat_engine.py:282) and stream back (server.py:2698); settle (server.py:541-553). The assembler limits passages by count, top 20 (retrieval_service.py:34), not by a token budget. Admission after model choice matches ¶[0075]; the missing steps are the entitlement check (420) and classification of the assembled context (440)) → VI-008
 - XR: Page 24, ¶[0087], Line 3 (classification strictly after retrieval and assembly is "the architectural ordering upon which the present invention rests") → VI-008
+- XR: Page 26, ¶[0091], Line 3 (adds: a classifier placed before retrieval cannot see the combination; that is where the PII check runs today, greenai_nexus/apps/api/server.py:2170-2179, before retrieval at :2266-2324) → VI-008
 
 ### VI-009 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -133,6 +135,7 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Severity: Medium      - Related: NF-010, VI-007
 - XR: Page 20, ¶[0072], Line 4 (fail closed on low confidence or fault) → VI-011
 - XR: Page 22, ¶[0082], Line 13 (entitlement deny-by-default, fail-closed); Page 25, ¶[0089], Line 2 (gate 146 returns restricted on timeout or fault) → VI-011
+- XR: Page 26, Table 5, row "RESTRICTED_FAIL_CLOSED", Line 11 (a classifier timeout, low confidence, corrupted metadata or unknown encoding gives a restricted class; today, when the PII service fails, the original text is sent by default) → VI-011
 
 ### VI-012 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -253,3 +256,24 @@ Statements in the IP specification that are wrong, partial, outdated, ambiguous,
 - Suggested change for doc authors: Describe the PII Guardrail as a personal-data tagger; mark the sensitivity-class encoder as planned.
 - Severity: Medium      - Related: NF-005, NF-021, VI-007, VI-012
 - XR: Figure 11 (PDF page 11), box 142 → VI-023
+
+## Batch 6 (pages 26–30)
+
+### VI-024 | Page 26, ¶[0092], Table 5, Line 7 | 7.6 Table 5, row "RESTRICTED_PII"
+- Theme: Classification & PII
+- Category: Partial
+- Doc says: RESTRICTED_PII is triggered by "student or staff personal records, identity numbers, medical, disciplinary or payroll records", and such a context may use the first NIC 110 only (Line 7).
+- Code reality: Only the identity-number part has a real counterpart, and it acts differently. The PII Guardrail knows 27 personal-data types, among them AADHAAR, PAN, PASSPORT, VOTER_ID, EMPLOYEE_ID and PATIENT_ID (greenai_nexus/apps/api/model_router/privacy/settings.py:19-23; the service reads its label list from the model's config, PII_Guardrail/app/engine.py:21). They mark words in a sentence, not the class of a whole context: (1) a found item is replaced by a placeholder and the request still goes to the same outside model (model_router/privacy/protect.py:167; NF-005); (2) medical, disciplinary or payroll records get no label unless they contain one of these items; (3) by default Nexus leaves PERSON, DATE, AMOUNT, URL and IP_ADDRESS as written (settings.py:24; greenai_nexus/.env.example:125), so a staff member's name is sent unmasked; (4) the service can refuse a whole prompt when a "block" label is found (PII_Guardrail/app/main.py:203-205), but Nexus calls only /v1/detect and never uses that (model_router/privacy/client.py:138-142); (5) the check is off by default (VI-007, VI-011).
+- Why it matters: A reader could take the privacy service's labels for RESTRICTED_PII. They overlap only in identity numbers, and they mask text instead of keeping it on the internal interface.
+- Suggested change for doc authors: Describe the 27 personal-data types as what exists today (masking, not routing), and keep RESTRICTED_PII as planned.
+- Severity: Medium      - Related: NF-022, NF-005, VI-023, VI-007
+
+### VI-025 | Page 29, ¶[0102], Line 6 | 7.8 Pre-dispatch cost estimate Cest, step 710 (Figure 7)
+- Theme: Admission control & budgets
+- Category: Partial
+- Doc says: At step 710 the admission controller estimates Cest(M) = αM × (cpre(M) × Tin + cdec(M) × Tout) × (1 + β × Kmem / Vav) × (1 + γ × Qdepth / Qnom) (Page 30, Line 1). Tin is the exact token count of the assembled context; Tout is predicted from workflow priors, maximum-token caps and rolling history; cpre and cdec are measured accelerator occupancy weights; Kmem is the key-value cache size from the model's layers, heads and precision (¶[0104], ¶[0106]). The result is in accelerator compute-seconds and bytes, compared with what telemetry reporter 256 reports; money is only a reporting mapping over that capacity (¶[0103], ¶[0106], Page 30, Lines 2 and 6). Claim 17 claims an estimate from model size, token lengths and key-value cache (Page 47, Line 1).
+- Code reality: A price version exists and runs before every paid chat: usd = in_tokens × price_in + out_tokens × price_out + price_request (+ web search) (+ the Auto fee), then coins (greenai_nexus/apps/api/billing/estimate.py:3-4, :411-459). It has the shape of the first factor of Cest, with per-token weights on input and output tokens, but: (1) the weights are OpenRouter's prices in USD per token (estimate.py:11), not measured prefill and decode occupancy, and nothing converts compute-seconds; (2) Tin is estimated as UTF-8 bytes / 4 (1,000 per image), "a generous estimate", not an exact count (estimate.py:23-24, :115-139); like the doc, it does include the system prompt and retrieved sources; (3) Tout is the max_tokens ceiling for the call's thinking level, or the model's own limit (estimate.py:6-10, :376-436): the cap part matches, but nothing predicts it from workflow priors or past answers (searched predict, estimate_output, historic, percentile in billing and included; the router's p95 cost is kept for logs only, estimate.py:39); (4) there is no Kmem, Vav, Qdepth or Qnom term (searched kv_cache, n_layers, head_dim, num_key_value_heads, kmem, vram, hbm, accelerator in all four repos: none) and no telemetry reporter 256 (NF-008); (5) money is the quantity checked, not a reporting layer (VI-010). Included (free) use works out a USD worst case the same way, against a monthly budget (greenai_nexus/apps/api/included/estimate.py:1-16).
+- Why it matters: Claim 17 claims this estimate, and Claim 6 rests on an occupancy estimate before dispatch (see NF-009). The product estimates price instead. ¶[0102] itself allows "equivalent normalised compute-cost units for external model services", which is close to what exists.
+- Suggested change for doc authors: Present the coin estimate (price per token × input tokens and maximum answer tokens) as the embodiment for external services, which ¶[0102] already allows; mark the occupancy, key-value memory and queue terms as planned.
+- Severity: Medium      - Related: NF-009, VI-010, NF-008
+- XR: Figure 7 (PDF page 7), step 710 "Estimate accelerator occupancy: tier, tokens, KV footprint, queue" → VI-025

@@ -3,7 +3,7 @@
 Rules and per-batch steps: `.claude/plans/00_master_plan.md` (the batch steps are in plans 01, 02 and 03).
 Never redo a batch marked **Done**. Update this file at the end of every batch.
 
-**Next IDs:** NF-022 · VI-024
+**Next IDs:** NF-024 · VI-026
 
 | Batch | Pages | ¶ / claims | Status | NF added | VI added | Date |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 | 3 | 11–15 | ¶44–55, Table 3 | Done | 2 | 4 | 19 Dec 2026 |
 | 4 | 16–20 | ¶56–75 | Done | 3 | 3 | 19 Dec 2026 |
 | 5 | 21–25 | ¶76–90, Table 4 | Done | 5 | 4 | 19 Dec 2026 |
-| 6 | 26–30 | ¶91–106, Table 5 | Not started | | | |
+| 6 | 26–30 | ¶91–106, Table 5 | Done | 2 | 2 | 19 Dec 2026 |
 | 7 | 31–35 | ¶107–126, Table 6 | Not started | | | |
 | 8 | 36–40 | ¶127–144 | Not started | | | |
 | 9 | 41–45 | ¶145–148, Table 7, Claims 1–8 | Not started | | | |
@@ -75,12 +75,21 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Wording fix after Batch 5 (19 Dec 2026, at the user's request): NF-021, VI-020, VI-021, VI-023 and the NF-001 XR now say the models are self-hosted, not "AI models" that readers could take for an outside service. The PII model CobuildX-AI/cbx-indic-pii-extractor-58M is baked into our own Docker image at build time (PII_Guardrail/Dockerfile:3-16) and uses only the CPU (CPU-only onnxruntime in requirements.txt:3; app/engine.py:40; no GPU request in docker-compose.yml). Second fix the same day: the team says the PII service runs on the rented E2E GPU server with the reranker, so the text now says it runs there but does not use the GPU. Not yet changed: NF-001's main text and master plan section 1 still say Hostinger runs PII_Guardrail (waiting for the user). No outside AI service is called by either. Changed in the md files, both artifacts and the Google Doc (no comments on it, checked first). Rule for later batches: say "self-hosted model" or "detection/ranking model we run ourselves", never just "AI model".
 - For Batch 6 (Table 5): the PII service has a whole-prompt "block" action (PII_Guardrail/app/main.py:203-205), but Nexus never uses it; it calls /v1/detect and masks only (greenai_nexus/apps/api/model_router/privacy/client.py:138-142). Entity labels are listed in greenai_nexus/apps/api/model_router/privacy/settings.py:20-21.
 
+**Batch 6 (19 Dec 2026):**
+- Covered ¶[0091] (Page 26, Line 3) to ¶[0106] (Page 30, Line 6). Batch 7 starts at ¶[0107] (Page 30, Line 7).
+- New: NF-022 Table 5 taxonomy (no class labels, no clearance token; Claim 12); NF-023 streaming classification, early pinning and speculative staging (¶93–95; Claim 14); VI-024 RESTRICTED_PII vs the 27 personal-data labels (masking, not routing; names kept unmasked by default); VI-025 cost formula Cest vs the coin estimate (price per token × estimated input and maximum output tokens; no Kmem/queue terms; Claim 17).
+- XR lines added under NF-005, 006, 007, 009, 010, 013, 021 and VI-002, 008, 011.
+- Figures 6, 7 and 11 (text check only): steps 630–660, 710–760 and boxes 151–157, 252 match the text. Fig 11 shows no running class or early lock for the streaming mode (noted in NF-023).
+- Not filed: ¶[0105] (formula not claimed) is legal scope, XR to VI-002. Stall failover exists only between OpenRouter models (greenai_nexus/apps/api/auto_call.py:240-246, :305-308), noted in the NF-006 XR.
+- Still waiting for the user (from Batch 5): NF-001's main text and master plan section 1 say Hostinger runs PII_Guardrail; the team now says it runs on the E2E GPU server.
+- For Batch 7 (ledger ¶107+): estimate code is greenai_nexus/apps/api/billing/estimate.py (text_hold :411); included use has its own USD worst case (included/estimate.py:1-16) against a monthly budget.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797661908-ddb9` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797661913-42ca` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797662362-00ee` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797662364-991d` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

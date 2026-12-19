@@ -88,6 +88,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 20, ¶[0071], Line 3 (step 440: classify the assembled context, bind an immutable, tamper-checked tag) → NF-005
 - XR: Page 17, ¶[0060], Line 7 (admins set sensitivity taxonomy policies through interface 190; no such setting exists, see VI-017) → NF-005
 - XR: Page 24, ¶[0087], Line 3; Page 24, ¶[0088], Line 4 and Figure 9 (PDF page 9); Page 25, ¶[0090], Line 3 to Page 26, Line 2 (adds: mosaic escalation, missing or stale tags, and tagged restricted passages. The PII service's only whole-text decision is a plain 'any of these labels' rule: block if any found label is on the client's block list, PII_Guardrail/app/main.py:203-205. Nexus does not use even that: it calls /v1/detect and only masks, greenai_nexus/apps/api/model_router/privacy/client.py:138-142) → NF-005
+- XR: Page 26, ¶[0091], Line 3 (encoder 142 and engine 144 work together; the combination exists only in context buffer 137, after retrieval, so a classifier before retrieval or over the stored repository cannot see it) → NF-005
 
 ### NF-006 | Page 6, ¶[0020], Line 2 | 3 Objects of the invention
 - Theme: Routing & egress
@@ -111,6 +112,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 20, ¶[0072], Line 4 (step 450) → NF-006
 - XR: Page 20, ¶[0074], Line 6 (step 470: dispatch only through the chosen physical interface) → NF-006
 - XR: Page 24, ¶[0088], Line 4 and Figure 9 (PDF page 9) (router 150 sends a restricted context only through interface 110 to appliance 200 and blocks interface 120) → NF-006
+- XR: Page 27, ¶[0096], Line 5 to Page 28, Line 1, and Figure 6 (PDF page 6), steps 630-660 (router 150 with intake 151, destination selector 152, internal dispatcher 153 and external dispatcher 154; a restricted or uncertain context goes only to appliance 200 through interface 110; an unrestricted one may go to service 400, or to appliance 200 when it is idle and cheaper. Figure 6 matches the text); Page 29, ¶[0100], Line 3 (no spill-over to an external service when the appliance is busy or under maintenance; adds: the only failover today is between outside models: when the OpenRouter Auto call fails or stalls, one direct call to another OpenRouter model follows, greenai_nexus/apps/api/auto_call.py:240-246, :305-308; billing/afford.py:17. There is no on-premises venue for it to protect) → NF-006
 
 ### NF-007 | Page 10, ¶[0043], Line 4 | 5.2 Effects of interface segregation
 - Theme: Hardware / deployment
@@ -134,6 +136,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 16, ¶[0058], Line 5 (bonded 10 or 25 GbE pairs 110a/110b and 120a/120b with LACP; separate kernel namespaces or VRFs; IP forwarding off) → NF-007
 - XR: Page 16, ¶[0059], Line 6 (adds: egress guard 125 built as an eBPF hook on the NIC 120 transmit queue or a SmartNIC filter; dropped packets raise a high-severity audit event. Searched again for ebpf, nftables, iptables, tc filter, smartnic, sr-iov, pcie in greenai_nexus/apps, greenai_nexus/infra, greenai_legal, PII_Guardrail and E-moot/backend: none) → NF-007
 - XR: Figure 11 (PDF page 11) (egress inhibitor 155, egress guard 125, socket hook 157, dispatchers 153 and 154; their text is checked in Batch 6) → NF-007
+- XR: Page 28, ¶[0097], Lines 2-6 (four layers: a network namespace without interface 120; sockets bound to interface 110 with SO_BINDTODEVICE and mutual TLS pinned to certificate 244 in HSM 240; a signed taint tag on buffer 137 and a fresh, request-bound clearance token that external dispatcher 154 checks; egress guard 125 with a destination allow-list for services 400a and 400b); Page 28, ¶[0098], Lines 7-8 to Page 29, Line 1 (socket hook 157 above the encryption boundary, or kernel TLS; a kernel clearance map keyed by socket cookie, control group or user id, and destination address and port, so the guard works on ciphertext); Page 29, ¶[0099], Line 2 (decision made in kernel space); Figure 11 (PDF page 11), boxes 151-157 (text matches) (adds: searched again for sni, egress, iptables, nftables, ebpf, bpf, sockmap, sk_msg, so_bindtodevice, ktls, cgroup, socket_cookie, netns and clearance in greenai_nexus/apps, greenai_nexus/infra, greenai_legal, PII_Guardrail and E-moot/backend: none. The only allow-lists are lists of models a workspace may use (greenai_nexus/apps/api/model_router/auto_router.py:37, :109; database.py:2942), not network destinations. The only certificate pinning is Nexus checking the PII server's certificate (model_router/privacy/client.py:5, :96-100), which is one-way, not mutual TLS) → NF-007
 
 ### NF-008 | Page 6, ¶[0023], Line 5 | 3 Objects of the invention
 - Theme: Hardware / deployment
@@ -177,6 +180,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 17, ¶[0060], Line 6 (stage 160) → NF-009
 - XR: Page 20, ¶[0073], Line 5 (step 460) → NF-009
 - XR: Page 21, ¶[0075], Line 1 (step 460 is optional; admission picks a model tier only inside the venue set at step 450) → NF-009
+- XR: Page 29, ¶[0100], Line 3 (a restricted request is queued or deferred when the appliance is busy; today a request is never queued: it is sent, or refused with 402 or 409); Page 29, ¶[0101], Line 5 (admission controller 160); Page 29, ¶[0102], Line 6 to Page 30, ¶[0106], Line 6 (an occupancy estimate in accelerator bytes and compute-seconds, checked against telemetry 256; see VI-025. Searched kv_cache, n_layers, head_dim, num_key_value_heads, kmem, vram, hbm, accelerator in all four repos: none); Figure 7 (PDF page 7), steps 710-760 (text matches ¶[0102]; step 750 "defer or decline") → NF-009
 
 ### NF-010 | Page 6, ¶[0025], Line 7 | 3 Objects of the invention
 - Theme: Audit & cryptography
@@ -187,6 +191,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Severity: Medium      - Related: NF-006, VI-011
 - XR: Page 11, ¶[0043], Line 1 (auditor shows from the signed chain that no restricted context left on interface 120) → NF-010
 - XR: Page 16, ¶[0059], Line 6 (dropped packets raise a high-severity audit event); Page 20, ¶[0069], Line 1 (each excluded passage logged) → NF-010
+- XR: Page 29, ¶[0099], Line 2 (a non-transmission attestation, saying whether a clearance record was issued and whether guard 125 dropped any packet, written to audit log 170); Page 27, ¶[0095], Line 3 (the audit record carries the class and the id of the passage that triggered it) → NF-010
 
 ### NF-011 | Page 6, ¶[0026], Line 8 | 3 Objects of the invention
 - Theme: Identity, portal & integration
@@ -220,6 +225,7 @@ Features the IP specification describes that are not in the code. Entry format: 
 - XR: Page 18, ¶[0063], Line 2 (signing key 246 signs attestation receipts; see NF-014) → NF-013
 - XR: Page 20, ¶[0074], Line 6 (final HSM-signed transaction record) → NF-013
 - XR: Page 22, ¶[0082], Line 13 to Page 23, Line 1 (each exclusion is logged to audit writer 170 with passage id, hashed principal and reason code, never the passage text; adds: no exclusion events exist. The legal service's own log keeps the full query and, by default, the full text of returned passages, greenai_legal/retrieval_api/retrieval_service.py:37, :360-381; see VI-022) → NF-013
+- XR: Page 29, ¶[0099], Line 2 (attestation signed under HSM key 246); Page 27, ¶[0095], Line 3 (the record is sealed after the subclass is written) → NF-013
 
 ## Batch 4 (pages 16–20)
 
@@ -295,3 +301,23 @@ Features the IP specification describes that are not in the code. Entry format: 
 - Severity: Medium      - Related: NF-005, NF-019, VI-011, VI-023
 - XR: Figure 11 (PDF page 11), boxes 144 and 146 → NF-021
 - XR: Page 26, ¶[0090], Line 2 (item 3: a tagged restricted passage is caught by engine 144) → NF-021
+- XR: Page 26, ¶[0091], Line 3 (engine 144 is the deterministic floor over the metadata); Page 27, ¶[0095], Line 3 (engine 144 resolves the Table 5 subclass after routing) → NF-021
+
+## Batch 6 (pages 26–30)
+
+### NF-022 | Page 26, ¶[0092], Table 5, Line 4 | 7.6 Table 5, sensitivity taxonomy and routing permissions
+- Theme: Classification & PII
+- Doc says: Table 5 (Lines 5-12) defines seven classification labels and maps each to a network interface: RESTRICTED_EXAMINATION, RESTRICTED_PII, RESTRICTED_RESEARCH, RESTRICTED_ADMIN, RESTRICTED_COMPOSITIONAL and RESTRICTED_FAIL_CLOSED may use the first NIC 110 only, with NIC 120 "hard inhibited"; UNRESTRICTED may use NIC 120 or NIC 110, "permitted with clearance token". Claim 12 claims a taxonomy with restricted and unrestricted classes (Page 46, Line 5).
+- Code reality: Not found. None of the seven labels appears in any repo (searched RESTRICTED_, UNRESTRICTED, EXAMINATION, clearance, sensitivity in greenai_nexus/apps, greenai_nexus/infra, greenai_legal, PII_Guardrail and E-moot/backend). The only "restricted" flags are unrelated: a switch on a model allow-list (greenai_nexus/apps/api/database.py:3089-3094) and the Google Meet access type in E-moot (E-moot/backend/app/constants/meet.py:37). No request is given a class, and no class picks an interface: there is one route, to OpenRouter (NF-006). There is no clearance token (NF-007). The nearest real label set is the PII Guardrail's 27 personal-data types, which are not sensitivity classes (see VI-024).
+- Why it matters: The taxonomy is how the doc turns a classification into a routing rule, and Claim 12 claims it. Without it, the doc's examples (exam papers, research data, HR files) have nothing to map to.
+- Suggested change for doc authors: Mark the taxonomy as planned, or present it clearly as an example that an institution would configure.
+- Severity: Medium      - Related: NF-005, NF-006, NF-007, VI-024
+
+### NF-023 | Page 26, ¶[0093], Line 13 | 7.6 Streaming classification, early pinning and speculative staging (Figure 11)
+- Theme: Classification & PII
+- Doc says: In a streaming mode, the classifier keeps a running class that can only go up as passages arrive. As soon as one passage makes the context restricted, the route is locked to the first interface 110, the appliance connection pool is warmed, and later deep-scan passes are skipped (continues on Page 27, Line 1). While assembly finishes, the gateway tells hot-swap manager 252 to stage the model: unwrap the weights under key 248, pin them in accelerator memory, pre-allocate key-value cache pages and open the mutual-TLS session; the staging is released if the request is not sent or a smaller model is substituted (¶[0094], Page 27, Line 2). The router acts on the binary result at once; engine 144 resolves the Table 5 subclass later and writes it to the audit record before the record is sealed (¶[0095], Page 27, Line 3). Claim 14 claims the streaming mode (Page 46, Line 7).
+- Code reality: Not found. Passages are not classified at all (NF-005), so there is nothing to stream, lock or stage. The PII check runs once over the user turns, before retrieval (greenai_nexus/apps/api/server.py:2170-2179; model_router/privacy/protect.py:142). The only "streaming" in the privacy code puts real values back into the answer while it streams to the user (greenai_nexus/apps/api/model_router/privacy/restore.py:1; protect.py:67-68), and the only "pinning" is of the PII server's certificate (model_router/privacy/client.py:5, :96-100); neither is this feature. There is no appliance, model weights, hot-swap manager or key-value cache to stage (NF-008, NF-014, NF-015), and no audit record that is sealed (NF-013). Figure 11 shows box 252 "staging on 200", but no running class or early lock. Searched: stream, incremental, pin, early, monoton, lattice, stage, warm, prewarm, speculat in greenai_nexus/apps/api/model_router/privacy, greenai_nexus/apps/api/chat_engine.py and PII_Guardrail/app; hot swap and kv cache in all four repos.
+- Why it matters: Claim 14 claims this mode, and the doc relies on it to cut latency. It depends on the classifier (NF-005) and the appliance (NF-008), which do not exist either.
+- Suggested change for doc authors: Mark the streaming mode, early pinning and speculative staging as planned. Optionally show the running class and the early lock in Figure 11, which shows only the staging box today.
+- Severity: Medium      - Related: NF-005, NF-008, NF-015, NF-013
+- XR: Figure 11 (PDF page 11), box 252 "staging on 200" → NF-023
