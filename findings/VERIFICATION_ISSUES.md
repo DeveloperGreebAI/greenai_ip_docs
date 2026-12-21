@@ -536,3 +536,53 @@ Each entry was checked again against the specification text and the code before 
 Each Low entry was checked again (VI-005 against the code; the others against the specification text, since they are document matters). Decided: VI-005 (Keep in the document – under development); VI-014, VI-015, VI-016, VI-019, VI-030, VI-032, VI-034 (Change the document; most of the figure and claim fixes follow from the earlier decisions).
 
 Left to the patent firm, not part of this review: VI-001 (blanks in the form), VI-002 (prior-art citations) and VI-003 (product name). This review checks whether features are covered and described correctly; these three get no team decision.
+
+## Missing from document (19 December 2026)
+
+Features the product has that the specification does not describe. Each was checked in the code, and the specification text was searched for it ("auto", "router", "free", "weekly", "moot", "topic", "web search", "image", "audio", "video", "API", "coins", "mask"). Not filed again, because an earlier decision already asks the authors to add them: personal accounts and their privacy (VI-017), GreenAI coins (VI-010, VI-025, VI-027), personal-data masking (VI-023, VI-024), custom workspaces (VI-028, NF-012), the sub-admin organisation tree (VI-004).
+
+### VI-035 | Page 5, Table 1, Line 10 | 2.3 Review of the prior art, Table 1
+- Theme: Admission control & budgets
+- Category: Missing from document
+- Doc says: The Auto router is not described as part of the invention. The only model switching in the document is "substitution": a cheaper model is used when the budget runs short or the accelerators run hot (Page 31, ¶[0109]; Figure 15). Table 1 (Line 10) lists "Complexity-based routing to smaller models" as something the prior art (ComplianceGate) already does.
+- Code reality: Built. In Auto mode, OpenRouter's Decisions API ("Jev") reads each message and estimates what it needs; Nexus's own code then picks the model: the cheapest one that clears the quality floor for the task, with fallbacks from other makers (greenai_nexus/apps/api/model_router/selection/selector.py:1-20; model_router/jev/client.py:1-5). If Jev is unavailable, a built-in rule-based estimate is used, so a chat is never blocked (model_router/jev/analyser.py:1-10). A workspace can instead use OpenRouter's own Auto Router; the default engine is Nexus's own (migrations/086_auto_router_engine.sql:11; auto_call.py:170). Each decision is recorded (migrations/058_intelligent_router.sql). The router is off unless ROUTER_ENABLED is set (model_router/config/flags.py:19-21); whether it is on in production is in the production settings, not in the code.
+- Why it matters: Choosing the right model for each task is one of the product's main features, and the document does not describe it. As written, the document treats complexity-based routing as someone else's idea (Table 1), so claiming it would need a clear difference from ComplianceGate.
+- Suggested change for doc authors: Manager and patent firm to decide: add the Auto router as an embodiment (an analysis of each message, then a fixed rule that picks the cheapest model strong enough for it, with fallbacks) and explain how it differs from ComplianceGate, or leave it out of this patent (it could be a separate filing).
+- Severity: Medium      - Related: NF-009, VI-002, VI-031
+- XR: Page 31, ¶[0109], Line 4 (budget-driven substitution, the nearest text in the document) → VI-035
+
+### VI-036 | Page 30, ¶[0107], Line 7 | 7.8 Hierarchical allocation ledger (Figure 12)
+- Theme: Admission control & budgets
+- Category: Missing from document
+- Doc says: Free use is not mentioned. The document's budgets are allocations for the institution, departments, roles and users (¶[0107]).
+- Code reality: Built ("included use"). People can use the product free within limits: a monthly platform budget, a separate budget for personal accounts, and, per person, a weekly limit and a limit for each 5-hour session; an alert goes out at 80 per cent of a budget (greenai_nexus/apps/api/included/config.py:25-30; included/meter.py:18; included/jobs.py:38). Free calls go only to providers that do not keep or train on the data (included/privacy.py:28-32). Abuse checks cover devices, IP addresses and disposable email addresses (included/config.py:31-37). It is off by default and switched on by the Super Admin (included/config.py:26).
+- Why it matters: Free use is a main part of the offer to students and institutions, and the manager asked for it to be in the document.
+- Suggested change for doc authors: Add free use as part of the budget control: a free allowance per person with weekly and 5-hour limits, under a monthly platform budget, held and settled for each request like paid coins (VI-010).
+- Severity: Medium      - Related: VI-010, VI-026, VI-031, NF-024
+
+### VI-037 | Page 34, ¶[0119], Line 2 | 7.10 Domain workflows through portal 500
+- Theme: Classification & PII
+- Category: Missing from document
+- Doc says: The legal-only check is not mentioned. The document's only checks on content are the sensitivity classifier (not in our product, NF-005) and personal-data handling.
+- Code reality: Built, off by default. In a legal workspace, each message can be checked by OpenRouter's Decisions API (Jev) to see whether it is a legal question; small talk passes without a call. In "shadow" mode the result is only recorded; in "enforce" mode a non-legal question is refused before the model is called (greenai_nexus/apps/api/model_router/topic/guard.py:1-12; model_router/config/flags.py:31-37; migrations/060_router_topic_checks.sql). It needs the router to be on (ROUTER_ENABLED).
+- Why it matters: It keeps a subject workspace on its subject, which institutions may value, but the document does not describe it.
+- Suggested change for doc authors: Optional: add it as a feature of subject workspaces (legal today), or leave it out. Manager to decide.
+- Severity: Low      - Related: VI-035, VI-028
+
+### VI-038 | Page 34, ¶[0119], Line 2 | 7.10 Domain workflows through portal 500
+- Theme: Identity, portal & integration
+- Category: Missing from document
+- Doc says: The portal's other tools are not mentioned. The document describes text questions answered from institutional sources; images and speech appear only as inputs turned into text (Page 34, ¶[0120], Line 3).
+- Code reality: Built. Besides chat, the portal offers web search, questions about an uploaded document, reading an image, and making images, speech, video and slides; each is charged in GreenAI coins and listed on the usage page (greenai_nexus/apps/api/billing/usage.py:51-54; web search: chat_engine.py:37).
+- Why it matters: These are visible product features. Most are common to AI products and probably not part of the invention, but a reader of the document would not know the product has them.
+- Suggested change for doc authors: Optional: mention them in one sentence as other tools offered through the portal, or leave them out. Manager to decide.
+- Severity: Low      - Related: VI-028, VI-018
+
+### VI-039 | Page 15, ¶[0054], Line 6 | 7.1 Overview of the installation
+- Theme: Identity, portal & integration
+- Category: Missing from document
+- Doc says: Users reach the AI through the institution-branded portal 500 (¶[0054]). No other way in is described, and the moot court is not mentioned ("moot" does not appear in the document).
+- Code reality: Two more ways in exist. (1) A Service Chat API lets a trusted internal service ask Nexus a question for a Nexus user, under the same account, coin and model rules as the portal; it saves no chat history, and the public web server refuses it (greenai_nexus/apps/api/service_api.py:1-10). (2) Sign-in hand-off to E-Moot Court: Nexus gives a signed-in user a one-minute signed token, which E-moot checks once and turns into its own session (emoot.py:1-12). Moot court use is charged and shown as "E-Moot Court" on the usage page (billing/usage.py:53).
+- Why it matters: The document says all use goes through the portal. The product also serves another app (E-moot), and the moot court is not described anywhere.
+- Suggested change for doc authors: Add one sentence: trusted institutional apps (such as the moot court app) may use the same governed service through an internal API, under the same account and budget rules. Manager to decide whether moot court is named.
+- Severity: Low      - Related: VI-028, VI-018, NF-011

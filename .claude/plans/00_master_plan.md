@@ -122,7 +122,7 @@ In this table, "nexus `X`" means `greenai_nexus/apps/api/X`, except `infra/`, `t
 - Artifact JSON: add `"status"` and `"decision"` to the entry. Google Doc: a line `{"kind":"nf","xr":"NF-003","label":"Team decision","text":"Not in our product. ..."}` for the helper.
 - The team's product positions behind the High decisions are in findings/PROGRESS.md ("Team decisions").
 
-**VI categories** (use exactly one): `Wrong/contradicts` · `Outdated` · `Partial` · `Ambiguous` · `Unverified` · `Out of scope` · `Document defect` (placeholder, internal inconsistency, numbering).
+**VI categories** (use exactly one): `Wrong/contradicts` · `Outdated` · `Partial` · `Ambiguous` · `Unverified` · `Out of scope` · `Document defect` (placeholder, internal inconsistency, numbering) · `Missing from document` (a feature the product has that the specification does not describe; checked in code, and the specification searched for it; anchor it at the nearest related text; Medium for a main product feature, Low otherwise; not filed when an earlier decision already asks the authors to add it).
 
 **Severity:**
 - **High:** an independent claim (1–6) or one of the three core contributions is missing or contradicted. The core contributions are passage-level entitlement, assembled-context classification driving routing, and pre-dispatch admission control.

@@ -166,12 +166,19 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - User's question answered: the document does not describe the Auto router (task-based model choice). Its only model switching is budget-driven "substitution", and Table 1 (Page 5, Line 10) lists "Complexity-based routing to smaller models" as prior art (ComplianceGate). Auto is first on the "Missing from document" list.
 - Next: the "Missing from document" sweep, one feature at a time, each checked in code before filing: Auto router, free use with weekly and 5-hour limits, GreenAI coins (hold and settle), personal accounts and their privacy, custom workspaces, personal-data masking, the sub-admin organisation tree, E-moot single sign-on. The VI category "Missing from document" must be added to master plan section 5 first.
 
+### Missing from document, and the new manager summary (19 December 2026)
+- Filed VI-035 to VI-039 (category "Missing from document"): Auto router (Medium), free use (Medium), legal-only check (Low), other portal tools (Low), Service Chat API and E-moot sign-in (Low). Each was checked in code and the spec was searched first.
+- Not filed again, because earlier decisions already cover them: personal accounts (VI-017), coins (VI-010/025/027), masking (VI-023/024), custom workspaces (VI-028, NF-012), sub-admin tree (VI-004).
+- Google Doc: the new entries are under their themes, and a "Missing from the document – manager to decide" group is in the VI Decision summary. The opening of both tabs was rewritten in plain words for the manager: tab 1 "Summary for the manager" (what this is, main finding, decisions 11/4/12, needs your attention, how to read, status); tab 2 "About this tab" (3 keep / 28 change / 5 missing / 3 left to the patent firm).
+- Artifacts: VI-035 to VI-039 added to the VI page; both summaries now match the doc. Smoke test: NF 27 cards and 27 pills; VI 39 cards, 36 pills, 3 decision groups.
+- Next free IDs: NF-028, VI-040.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797690512-4d4a` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797690517-5acd` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797691754-8017` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797691757-bcdd` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 
