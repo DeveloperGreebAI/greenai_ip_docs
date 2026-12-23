@@ -173,12 +173,18 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Artifacts: VI-035 to VI-039 added to the VI page; both summaries now match the doc. Smoke test: NF 27 cards and 27 pills; VI 39 cards, 36 pills, 3 decision groups.
 - Next free IDs: NF-028, VI-040.
 
+### Colleague's review comments (23 December 2026)
+- Five open comments in the VI tab, each checked in code: VI-031 (do not name OpenRouter), VI-024 (list all 27 types), VI-012 (check; "Batch 3" was internal), VI-038 and VI-039 (implemented, so add).
+- Team answers: replace OpenRouter everywhere with "the outside AI gateway"; drop the VI-012 "no delay" promise; describe the moot court app by kind; add VI-035 to VI-039 to the document (new label "Add to the document").
+- Google Doc: one guarded batch (5 Team decision lines + 23 text replacements); re-read: 0 OpenRouter in both tabs, VI tab 36 Team decision lines, comments still attached and open for the colleague to resolve.
+- Pages: same changes (about 40 OpenRouter mentions reworded). Smoke test: NF 27 cards and 27 pills; VI 39 cards, 36 pills, groups Keep / Change / Add.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
 |---|---|---|---|
-| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1797691754-8017` |
-| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1797691757-bcdd` |
+| Features Not Implemented | `findings/artifacts/not_implemented.html` | `02c6c42d-651a-4339-b1d8-8189bb2e1209` | `1798005923-d180` |
+| Verification Issues | `findings/artifacts/verification_issues.html` | `185d65cd-1bab-44a8-aea8-8f99de3ec95e` | `1798005926-ee0c` |
 
 Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/artifact/41WBLLTxzgAwLWRkiiTXPj
 

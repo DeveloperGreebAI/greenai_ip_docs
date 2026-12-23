@@ -558,3 +558,8 @@ Each entry was checked again against the specification text and the code before 
 ## Team decisions: Low (19 December 2026)
 
 NF-002 was checked again against the code (no institution branding; only workspaces and workspace groups have a logo) and decided: Under development. Every NF entry now has a team decision.
+
+
+## Review comments (23 December 2026)
+
+Wording rule from a colleague's comment on VI-031: the shared doc and the pages no longer name OpenRouter, because the provider may change; they say "the outside AI gateway". Changed in place in the doc and pages for NF-001, NF-006 and NF-026 (and in the pages also NF-002, NF-008, NF-012, NF-015, NF-022). This file keeps the real name as the technical record. No NF decision changed. See the same section in VERIFICATION_ISSUES.md.
