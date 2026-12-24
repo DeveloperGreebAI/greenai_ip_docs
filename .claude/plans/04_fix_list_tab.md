@@ -2,13 +2,16 @@
 
 ## Goal
 
-The review of `GreenAI_Nexus_Concept_A_Complete_Specification.docx` is finished: 66 findings, 63 of them with a team decision. The findings are grouped by topic and mix evidence with decisions, so they are hard to work from. Another person will now correct the Word file. They did not take part in the review and do not read code.
+The review of `GreenAI_Nexus_Concept_A_Complete_Specification.docx` is finished: 66 findings, 63 of them with a team decision. The findings are grouped by topic and mix evidence with decisions, so they are hard to work from. The person who will correct the Word file works at the outside company that wrote it. They know patent drafting, but they may never have seen the product, did not take part in the review and do not read code.
 
 Add a third tab, titled **Fix list**, to the existing Google Doc "Nexus_IP_Docs_Review" (id `1vyupQO24zcRuSJVuFVdj1AEucBJRb10tVI41_c7bFxI`). Someone who has only that tab, the Word file and the drawings PDF must be able to make every correction without asking us anything. It tells them:
 
-1. what to **remove**
-2. what to **change**, with the new wording
-3. what to **add**, because the product has it and the document does not
+1. what the product is today, in plain words, so that the corrections make sense
+2. what to **remove**
+3. what to **change**, with the new wording
+4. what to **add**, because the product has it and the document does not
+
+They may get a separate product document later. Do not rely on it or mention it.
 
 This is a reorganising and wording task. The decisions are already made. Do not review the 52 pages again and do not reopen a decision. You do not need a separate plan or my approval between steps: do it in one run and report at the end.
 
@@ -54,24 +57,34 @@ Give items a fixed number: R-01, C-01, A-01 and so on. Use a Heading 3 of the fo
 - **Now says:** a short exact quote from the document, long enough to find with Ctrl+F. For a long passage, give its first and last words. Omit this for an Add item and use **Put it after:** with a quote of the sentence it follows.
 - **Do this:** one plain instruction.
 - **New text:** finished wording to paste, in the style of the surrounding patent text. Needed for every Change and Add item in the description. For a figure, list the boxes, labels and numbers to delete, rename or draw.
-- **Why:** one short sentence.
-- **From:** the entry IDs, such as NF-017, VI-020.
+- **Why:** one short sentence about what the product does or does not do. It must make sense to someone who has read only "The product today".
+- **Review reference:** the entry IDs, such as NF-017, VI-020. This is for our own tracking, so no item may depend on the reader looking an ID up.
 
-**Claims, title and abstract.** Dropping passage-level access and automatic classification removes the main ideas of the title and of Claims 1, 2, 4 and 5. Say which words no longer match the product and what is true instead, then write "Wording: patent firm". Do not draft claim language. Every claim from 1 to 53 that an entry touches must be covered by an item.
+**Claims, title and abstract.** Dropping passage-level access and automatic classification removes the main ideas of the title and of Claims 1, 2, 4 and 5. Say which words no longer match the product and what is true instead, then write "Claim wording: to be agreed between your patent agent and GreenAI". Do not draft claim language. Every claim from 1 to 53 that an entry touches must be covered by an item.
 
 **Features under development** stay in the document. In new text, do not say or imply that they are already built.
 
 ## Layout of the tab
 
-1. **Start here**: about 150 words. Say what the tab is for and which two files to edit (the Word file and the drawings PDF). Say to work on a copy, to use the current paragraph numbers throughout, and to renumber paragraphs, claims and reference numbers only once at the end. Say that the title and main claims must be agreed with the patent firm first. Give the number of items in each group.
-2. **Remove**
-3. **Change**
-4. **Add**
-5. **Keep, do not remove**: one line for each feature the document describes that is not built yet but stays, with its entry ID, so the person does not delete it by mistake.
-6. **Find by place**: a table with the columns Place, Section and Items, in document order, covering paragraphs, tables, claims, figures and abstract. The person uses it to work through the file from top to bottom and see all edits for one paragraph together.
-7. **Left to the patent firm**: VI-001, VI-002 and VI-003, one line each.
+1. **Start here**: about 150 words. Say what the tab is for and which two files to edit (the Word file and the drawings PDF). Say to work on a copy, to use the current paragraph numbers throughout, and to renumber paragraphs, claims and reference numbers only once at the end. Say that the title and main claims must be agreed between the patent agent and GreenAI before the related edits are final. Give the number of items in each group.
+2. **The product today**: 400 to 600 words for someone who has never seen it. See the next section.
+3. **Remove**
+4. **Change**
+5. **Add**
+6. **Keep, do not remove**: one line for each feature the document describes that is not built yet but stays, with its entry ID, so the person does not delete it by mistake.
+7. **Find by place**: a table with the columns Place, Section and Items, in document order, covering paragraphs, tables, claims, figures and abstract. The person uses it to work through the file from top to bottom and see all edits for one paragraph together.
+8. **For your patent agent**: VI-001 (blanks in the form), VI-002 (earlier patents and papers cited) and VI-003 (product name), one line each, written so they make sense on their own.
 
-**Language.** Plain, short English for a reader who does not know the code. No file names, code paths, function names, setting names or test names. Do not name outside providers or our internal services: write "the outside AI gateway", "an outside service that analyses each question" and "a moot court practice app" (not OpenRouter, Jev or E-Moot Court). Leave out exact prices and limits. Match the headings and bullet style of the two existing tabs.
+**What "The product today" covers.** Use short sub-headings or bullets, and check every statement against today's code or a team decision:
+
+- What GreenAI Nexus is, who uses it, and where it runs today (our own rented servers, not hardware inside the institution).
+- What happens to one question, step by step: sign-in, choosing a workspace, the coin check and hold, optional masking of personal data, the search, the answer from an AI model with numbered sources, and the final coin charge. Use VI-008 for the order.
+- The few words the reader needs, each explained in one sentence: workspace, organisation tree, GreenAI coins, free use, Auto, sovereign mode, on-premises version.
+- A small table with three columns: "In the product today", "Being built, stays in the document" and "Not in the product, comes out of the document". Name the main features only. This is the quickest way for the reader to see the pattern behind the fixes.
+
+**Language.** Plain, short English for a reader outside our company who knows neither the product nor the code. Explain a product word the first time it appears, and use the same word for the same thing throughout. Address the reader as "you" and call us "GreenAI".
+
+**The reader is outside the company.** Leave out internal matters: who on our team said what, review comments, opinions about weaknesses in the product, security gaps, production settings, and recommendations meant for our own developers (such as the one on search logs in VI-022). State what the product does and what to write. No file names, code paths, function names, setting names or test names. Do not name outside providers or our internal services: write "the outside AI gateway", "an outside service that analyses each question" and "a moot court practice app" (not OpenRouter, Jev or E-Moot Court). Leave out exact prices and limits. Match the headings and bullet style of the two existing tabs.
 
 ## Steps
 
@@ -81,7 +94,8 @@ Give items a fixed number: R-01, C-01, A-01 and so on. Use a Heading 3 of the fo
    - all 63 decided entry IDs appear in an item or in "Keep, do not remove"
    - every place in those entries, both the main location and "Also described at", appears in "Find by place", or is on a short list with the reason no edit is needed there
    - every "Now says" and "Put it after" quote is found word for word in `spec_pages.md` (or `drawings.md` for a figure)
-   - none of the names or code references banned above appear
+   - none of the names or code references banned above appear, and nothing internal is included
+   - every product word used in an item is explained in "The product today" or in the item itself
    - no two items give conflicting instructions for the same paragraph
 4. Create the tab and write the content.
    - Load the `google-workspace` skill first and read its Docs reference.
