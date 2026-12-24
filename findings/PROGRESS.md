@@ -179,6 +179,12 @@ Never redo a batch marked **Done**. Update this file at the end of every batch.
 - Google Doc: one guarded batch (5 Team decision lines + 23 text replacements); re-read: 0 OpenRouter in both tabs, VI tab 36 Team decision lines, comments still attached and open for the colleague to resolve.
 - Pages: same changes (about 40 OpenRouter mentions reworded). Smoke test: NF 27 cards and 27 pills; VI 39 cards, 36 pills, groups Keep / Change / Add.
 
+### Fix list tab for the patent drafter (24 December 2026)
+- New third tab "Fix list" in the Google Doc, tab id `t.32phtlrrv698`. Tabs 1 and 2 and the 6 comments are unchanged (checked word for word against the earlier copies).
+- 67 items: Remove R-01 to R-12 (12), Change C-01 to C-46 (46), Add A-01 to A-09 (9). Items are numbered in document order. The tab also has "Start here", "The product today" (7-row table), "Keep, do not remove", a 201-row "Find by place" table, a list of places that need no edit, and a "For your patent agent" section (VI-001 to VI-003).
+- Checks: all 63 decided IDs appear in a Review reference or in Keep; all 201 places are covered; 190 quotes were found word for word in the specification text; no banned names; live tab compared with the source (0 problems).
+- Files changed: `findings/FIX_LIST.md` (new, source of the tab), `.claude/tools/gdoc_fix_list.py` (new, writes and checks the tab), `findings/PROGRESS.md`. `gdoc_add_entries.py` and the specification Word file are untouched. Nothing committed.
+
 ## Artifacts (private to you until you share them)
 
 | Artifact | Local file | Slug | Live version |
@@ -193,6 +199,7 @@ Links: https://claude.ai/artifact/1LtLH3RHXY6Z9DtQVozuAg · https://claude.ai/ar
 "Nexus_IP_Docs_Review": https://docs.google.com/document/d/1vyupQO24zcRuSJVuFVdj1AEucBJRb10tVI41_c7bFxI/edit
 - Tab 1 `t.0` = Features not implemented (NF)
 - Tab 2 `t.7pba3jbh1toy` = Verification issues (VI)
+- Tab 3 `t.32phtlrrv698` = Fix list (R, C, A items for the patent drafter; built from `findings/FIX_LIST.md`)
 - Each tab has the 8 theme headings (Heading 2), with "No findings yet." under each until its first entry.
 - Update it with `.claude/tools/gdoc_add_entries.py`, as described in master plan section 6.
 
